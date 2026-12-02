@@ -1361,15 +1361,15 @@ function tiers(){const t1=OY+60,b1=CY-75,t2=CY+75,b2=SY-48;
   ${box(800,OY,600,120,[['Telecom / fiber owner',32,48],['Customer and infrastructure partner',22,86]])}
   ${box(800,CY,880,150,[['CoFiber · FiberVM',40,56],['Shared sensing data infrastructure',24,96],['Acquire · Standardize · Enrich · Distribute',22,130]],OR,'#E07A3E','#FBE3D3')}
   ${SUBX.map((x,k)=>box(x,SY,300,96,[[['DFOS solution provider','AI developer','Research lab'][k],27,42],['Data subscriber',20,74]])).join('')}
-  <g class="bz-arrow" data-c="0" data-r="1">${arrow(1040,b1,1040,t1+4,'s')}${lab(1058,212,'start','Sensing','capabilities','bz-s')}</g>
-  <g class="bz-arrow" data-c="0" data-r="2">${arrow(690,t1,690,b1-4,'p')}${lab(706,196,'start','Infrastructure','payments','bz-p')}</g>
-  <g class="bz-arrow" data-c="0" data-r="3">${arrow(560,t1,560,b1-4,'s')}${lab(544,212,'end','Fiber','access','bz-s')}</g>
-  <g class="bz-arrow" data-c="0" data-r="4">${arrow(910,b1,910,t1+4,'p')}${lab(894,244,'end','Revenue','share','bz-p')}</g>
-  <g class="bz-arrow" data-c="0" data-r="5">${SUBX.map(x=>arrow(x+32,b2,x+32,t2+4,'p')).join('')}${lab(SUBX[2]+56,486,'start','Subscription','payments','bz-p')}</g>
-  <g class="bz-arrow" data-c="0" data-r="6">${SUBX.map(x=>arrow(x-32,t2,x-32,b2-4,'s')).join('')}${lab(SUBX[0]-56,486,'end','Enriched','data streams','bz-s')}</g></g>
-  <g data-c="0" data-r="7">${gain(1196,OY,['Protect and monetize fiber assets'])}</g>
-  <g data-c="0" data-r="8">${gain(1196,CY,['Acquire and distribute DFOS','live access and datasets'])}</g>
-  <g data-c="0" data-r="9">${gain(1196,SY,['Get access and innovate'])}</g>`;}
+  <g class="bz-arrow" data-c="0" data-r="0">${arrow(1040,b1,1040,t1+4,'s')}${lab(1058,212,'start','Sensing','capabilities','bz-s')}</g>
+  <g class="bz-arrow" data-c="0" data-r="0">${arrow(690,t1,690,b1-4,'p')}${lab(706,196,'start','Infrastructure','payments','bz-p')}</g>
+  <g class="bz-arrow" data-c="0" data-r="0">${arrow(560,t1,560,b1-4,'s')}${lab(544,212,'end','Fiber','access','bz-s')}</g>
+  <g class="bz-arrow" data-c="0" data-r="0">${arrow(910,b1,910,t1+4,'p')}${lab(894,244,'end','Revenue','share','bz-p')}</g>
+  <g class="bz-arrow" data-c="0" data-r="1">${SUBX.map(x=>arrow(x+32,b2,x+32,t2+4,'p')).join('')}${lab(SUBX[2]+56,486,'start','Subscription','payments','bz-p')}</g>
+  <g class="bz-arrow" data-c="0" data-r="1">${SUBX.map(x=>arrow(x-32,t2,x-32,b2-4,'s')).join('')}${lab(SUBX[0]-56,486,'end','Enriched','data streams','bz-s')}</g></g>
+  <g data-c="0" data-r="0">${gain(1196,OY,['Protect and monetize fiber assets'])}</g>
+  <g data-c="0" data-r="1">${gain(1196,CY,['Acquire and distribute DFOS','live access and datasets'])}</g>
+  <g data-c="0" data-r="1">${gain(1196,SY,['Get access and innovate'])}</g>`;}
 /* section 2: the ecosystem around CoFiber, and the future marketplace */
 const EX=800,EY=335,ERX=420,ERY=228;
 const NODES=[['Fiber owners','Access & coverage',-90],['DFOS vendors','Sensing hardware',-18],['Context providers','Enrichment',54],['Research & AI','New innovations',126],['Solution providers','Applications',198]]
@@ -1378,29 +1378,19 @@ function ring(){
   const spokes=NODES.map(n=>{const dx=n.x-EX,dy=n.y-EY,L=Math.hypot(dx,dy);return `<line x1="${EX+dx/L*128}" y1="${EY+dy/L*128}" x2="${n.x-dx/L*60}" y2="${n.y-dy/L*52}" stroke="#E07A3E" stroke-width="4"/>`;}).join('');
   return `<ellipse cx="${EX}" cy="${EY}" rx="${ERX}" ry="${ERY}" fill="none" stroke="${PAY}" stroke-width="3" opacity=".35"/><ellipse class="bz-ring" cx="${EX}" cy="${EY}" rx="${ERX}" ry="${ERY}" fill="none" stroke="${PAY}" stroke-width="3"/>
   ${spokes}<circle cx="${EX}" cy="${EY}" r="128" fill="${OR}" stroke="#E07A3E" stroke-width="3"/>
-  <g data-c="1" data-r="3"><circle class="bz-pulse" cx="${EX}" cy="${EY}" r="146" fill="none" stroke="#E07A3E" stroke-width="5"/></g>
+  <g data-c="1" data-r="0"><circle class="bz-pulse" cx="${EX}" cy="${EY}" r="146" fill="none" stroke="#E07A3E" stroke-width="5"/></g>
   ${T(EX,EY-22,'CoFiber',42,{b:1})}${T(EX,EY+14,'FiberVM',26,{c:'#FBE3D3'})}${T(EX,EY+48,'Infrastructure layer',21,{c:'#FBE3D3'})}
   ${NODES.map(n=>box(n.x,n.y,270,86,[[n.t,26,38],[n.s,19,68]])).join('')}
-  <g data-c="1" data-r="0"><rect x="330" y="618" width="940" height="74" rx="12" fill="#13202F" stroke="${PAY}" stroke-width="2.5" stroke-dasharray="9 7"/>${T(EX,650,'Future: DFOS marketplace',25,{b:1,c:PAY})}</g>
+  <g data-c="1" data-r="1"><rect x="330" y="618" width="940" height="74" rx="12" fill="#13202F" stroke="${PAY}" stroke-width="2.5" stroke-dasharray="9 7"/>${T(EX,650,'Future: DFOS marketplace',25,{b:1,c:PAY})}</g>
   <g data-c="1" data-r="1">${T(EX,678,'Fiber access · Sensing hardware · Software · Data · Analytical tools · AI models · Services',19,{c:MUT})}</g>
-  <g data-c="1" data-r="2">${arrow(EX,616,EX,EY+132,'p')}</g>`;}
+  <g data-c="1" data-r="1">${arrow(EX,616,EX,EY+132,'p')}</g>`;}
 /* The narration accompanies each reveal and sets its playback duration. */
-const CH=[{nav:'Business model',g:0,done:'Business model complete',next:'Ecosystem',nextLabel:'Continue to Ecosystem',lines:[
-    'CoFiber sits between the fiber owner and the companies that use the data.',
-    'CoFiber provides sensing capabilities to the fiber owner.',
-    'The fiber owner makes infrastructure payments for the CoFiber equipment installed in its facility.',
-    'The fiber owner also grants CoFiber access to its fiber.',
-    'In return, CoFiber shares revenue with the fiber owner.',
-    'DFOS solution providers, AI developers and research labs pay for data and stream subscriptions.',
-    'CoFiber delivers enriched data streams to them.',
-    'Fiber owners: protect and monetize.',
-    'CoFiber: acquire and distribute DFOS live access and datasets.',
-    'DFOS solution providers, AI developers and research labs: get access and innovate.']},
-  {nav:'Ecosystem and marketplace',g:1,done:'Ecosystem complete',next:'Open tenant demo',nextLabel:'Open tenant demo',lines:[
-    'Our long-term vision is to build a specialized marketplace for the DFOS industry.',
-    'Fiber access, sensing hardware, software, data, analytical tools, AI models and related services could be discovered and traded through a shared ecosystem.',
-    'CoFiber would facilitate transactions between participants in the marketplace.',
-    'We are building the sensing infrastructure and data access layer that can make this ecosystem possible.']}];
+const CH=[{nav:'Business model',g:0,next:'Ecosystem',nextLabel:'Continue to Ecosystem',lines:[
+    'Fiber owners pay for CoFiber sensing equipment to monitor their networks. They also give CoFiber access to their fiber and share in the revenue.',
+    'Solution providers, AI developers and research labs subscribe to FiberVM for enriched sensing data, delivered as live streams or datasets.']},
+  {nav:'Ecosystem and marketplace',g:1,next:'Open tenant demo',nextLabel:'Open tenant demo',lines:[
+    'FiberVM connects fiber owners, sensing vendors and context data providers with the researchers and developers who use their data.',
+    'In a future marketplace, participants could buy and sell fiber access, hardware, software, data and services. CoFiber would facilitate those transactions.']}];
 const logo=(document.querySelector('.logo')||{}).src||'';
 const root=document.createElement('dialog');root.id='bizOv';root.setAttribute('aria-labelledby','bizTitle');
 const mk=(id,c)=>`<marker id="bzm${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
@@ -1454,7 +1444,7 @@ function showReveal() {
   if (reveal === 0) duration += 0.6;
   /* every section stops on its last line; the visitor continues with the button that replaces Pause */
   waitingAtEnd = reveal === chapter.lines.length - 1;
-  status.textContent = waitingAtEnd ? chapter.done : 'Step ' + (reveal + 1) + ' of ' + chapter.lines.length;
+  status.textContent = 'Step ' + (reveal + 1) + ' of ' + chapter.lines.length;
   progress.style.width = waitingAtEnd ? '100%' : '0%';
   const hadPlayFocus = document.activeElement === playButton;
   playButton.hidden = waitingAtEnd;
