@@ -1338,7 +1338,8 @@ const SEC_LONG={"B": "Crossing vehicles and deck vibration, for traffic counts a
 const ALLSEC={id:'ALL',name:'Whole fiber loop',u0:0,u1:1};
 SECTIONS.concat([ALLSEC]).forEach(S=>S.lengthM=(S.u1-S.u0)*LLEN*KM_PER_UNIT*1000);
 
-/* The campus presentation plays each section automatically and waits between sections. */
+/* The campus presentation plays each section automatically and waits at the end of each one for the visitor:
+   the business model ends with an Ecosystem button, and the ecosystem ends with a Tenant demo button. */
 const CAMPIN={pos:[HX-6,4.5,CZC+24],target:[HX-6,4,CZC+5]};
 const BIZ=(function(){
 const SVC='#5FD3F3',PAY='#94D27F',OR='#BD5D29',BOX='#24324A',EDGE='#5A6E8E',MUT='#B8C3D4';
@@ -1383,7 +1384,7 @@ function ring(){
   <g data-c="1" data-r="1">${T(EX,678,'Fiber access · Sensing hardware · Software · Data · Analytical tools · AI models · Services',19,{c:MUT})}</g>
   <g data-c="1" data-r="2">${arrow(EX,616,EX,EY+132,'p')}</g>`;}
 /* The narration accompanies each reveal and sets its playback duration. */
-const CH=[{nav:'Business model',g:0,lines:[
+const CH=[{nav:'Business model',g:0,done:'Business model complete',next:'Ecosystem',nextLabel:'Continue to Ecosystem',lines:[
     'CoFiber sits between the fiber owner and the companies that use the data.',
     'CoFiber provides sensing capabilities to the fiber owner.',
     'The fiber owner makes infrastructure payments for the CoFiber equipment installed in its facility.',
@@ -1394,7 +1395,7 @@ const CH=[{nav:'Business model',g:0,lines:[
     'Fiber owners: protect and monetize.',
     'CoFiber: acquire and distribute DFOS live access and datasets.',
     'DFOS solution providers, AI developers and research labs: get access and innovate.']},
-  {nav:'Ecosystem and marketplace',g:1,lines:[
+  {nav:'Ecosystem and marketplace',g:1,done:'Ecosystem complete',next:'Open tenant demo',nextLabel:'Open tenant demo',lines:[
     'Our long-term vision is to build a specialized marketplace for the DFOS industry.',
     'Fiber access, sensing hardware, software, data, analytical tools, AI models and related services could be discovered and traded through a shared ecosystem.',
     'CoFiber would facilitate transactions between participants in the marketplace.',
@@ -1420,13 +1421,13 @@ const caption = select('.bz-caption');
 const status = select('.bz-cnt');
 const progress = select('.bz-n b');
 const playButton = select('.bz-play');
-const ecosystemButton = select('.bz-next');
+const nextButton = select('.bz-next');
 let section = 0, reveal = 0, elapsed = 0, duration = 0;
-let playing = true, waitingForEcosystem = false, frameId = 0, lastTime = 0;
+let playing = true, waitingAtEnd = false, frameId = 0, lastTime = 0;
 
 function schedulePlayback() {
   cancelAnimationFrame(frameId);
-  if (root.open && playing && !waitingForEcosystem && !document.hidden) {
+  if (root.open && playing && !waitingAtEnd && !document.hidden) {
     lastTime = performance.now();
     frameId = requestAnimationFrame(tick);
   }
@@ -1450,13 +1451,16 @@ function showReveal() {
   elapsed = 0;
   duration = Math.min(9.5, Math.max(3.4, 1.3 + line.split(/\s+/).length * 0.37));
   if (reveal === 0) duration += 0.6;
-  waitingForEcosystem = section === 0 && reveal === chapter.lines.length - 1;
-  status.textContent = waitingForEcosystem ? 'Business model complete' : 'Step ' + (reveal + 1) + ' of ' + chapter.lines.length;
-  progress.style.width = waitingForEcosystem ? '100%' : '0%';
+  /* every section stops on its last line; the visitor continues with the button that replaces Pause */
+  waitingAtEnd = reveal === chapter.lines.length - 1;
+  status.textContent = waitingAtEnd ? chapter.done : 'Step ' + (reveal + 1) + ' of ' + chapter.lines.length;
+  progress.style.width = waitingAtEnd ? '100%' : '0%';
   const hadPlayFocus = document.activeElement === playButton;
-  playButton.hidden = waitingForEcosystem;
-  ecosystemButton.hidden = !waitingForEcosystem;
-  if (waitingForEcosystem && hadPlayFocus) ecosystemButton.focus({preventScroll:true});
+  playButton.hidden = waitingAtEnd;
+  nextButton.textContent = chapter.next;
+  nextButton.setAttribute('aria-label', chapter.nextLabel);
+  nextButton.hidden = !waitingAtEnd;
+  if (waitingAtEnd && hadPlayFocus) nextButton.focus({preventScroll:true});
   schedulePlayback();
 }
 
@@ -1468,11 +1472,7 @@ function tick(now) {
     frameId = requestAnimationFrame(tick);
     return;
   }
-  if (reveal + 1 === CH[section].lines.length) {
-    setStep(step + 1);
-    return;
-  }
-  reveal++;
+  if (reveal + 1 < CH[section].lines.length) reveal++;
   showReveal();
 }
 
@@ -1484,18 +1484,22 @@ function setPlaying(value) {
   schedulePlayback();
 }
 playButton.addEventListener('click', () => setPlaying(!playing));
-ecosystemButton.addEventListener('click', () => {
-  section = 1;
-  reveal = 0;
-  showReveal();
-  playButton.focus({preventScroll:true});
+nextButton.addEventListener('click', () => {
+  if (section + 1 < CH.length) {
+    section++;
+    reveal = 0;
+    showReveal();
+    playButton.focus({preventScroll:true});
+    return;
+  }
+  openTenantDemo();
 });
 document.addEventListener('visibilitychange', schedulePlayback);
 root.addEventListener('keydown', e => {
   e.stopPropagation();
   if (e.key !== 'Tab') return;
   const first = select('.bz-exit');
-  const last = waitingForEcosystem ? ecosystemButton : playButton;
+  const last = waitingAtEnd ? nextButton : playButton;
   if (e.shiftKey && e.target === first) { e.preventDefault(); last.focus(); }
   else if (!e.shiftKey && e.target === last) { e.preventDefault(); first.focus(); }
 });
@@ -1509,6 +1513,10 @@ root.addEventListener('cancel', e => { e.preventDefault(); close(); });
 function open() {
   section = 0;
   reveal = 0;
+  /* show Pause again before the dialog opens, so its autofocus lands there after a finished run */
+  waitingAtEnd = false;
+  playButton.hidden = false;
+  nextButton.hidden = true;
   setPlaying(true);
   if (!root.open) root.showModal();
   figure.scrollLeft = (figure.scrollWidth - figure.clientWidth) / 2;
@@ -1572,8 +1580,8 @@ const STEPS=[
     'The business model and the DFOS ecosystem it enables.'],
     extra:()=>'<button type="button" class="cta" data-open-campus>Explore the campus presentation</button>'},
   {title:'What a tenant sees',mode:1,ents:false,ctx:1,tenant:true,view:TENV,body:[
-    'Each provider is a FiberVM tenant. The camera moves into the rail-safety tenant\'s screen: its streams, waterfall, route map and point analysis.'],
-    extra:()=>'<button type="button" class="cta" data-open-tenant>Explore the tenant demo</button><p>Ready to explore what shared sensing infrastructure could make possible for your work?</p><a class="access-link story-access" href="/#contact">Request early access ↗</a>'}
+    'Each provider is a FiberVM tenant. The rail-safety tenant uses its dashboard to explore streams, a waterfall view, a route map and point analysis.'],
+    extra:()=>'<button type="button" class="cta" data-open-tenant>Open tenant demo</button><p>Ready to explore what shared sensing infrastructure could make possible for your work?</p><a class="access-link story-access" href="/#contact">Request early access ↗</a>'}
 ];
 const pathSteps={sensing:1,cofiber:4,tenant:9};
 let step=0,dfosT=0,tenTimers=[];
@@ -1589,8 +1597,12 @@ function goNext(){const s=STEPS[step];if(stPart<partsOf(s)-1)setStage(stPart+1);
 function goPrev(){if(stPart>0)setStage(stPart-1);else if(step>0)setStep(step-1,false,true);}
 stPrev.addEventListener('click',goPrev);stNext.addEventListener('click',goNext);
 function clearTen(){tenTimers.forEach(clearTimeout);tenTimers=[];}
-function tenantSequence(instant){clearTen();if(instant||reduceMotion){flyTo(screenView(),true);TEN.open({auto:!reduceMotion});return;}
-  flyTo(nearScreen(),false,2600);tenTimers.push(setTimeout(()=>flyTo(screenView(),false,2400),2900));tenTimers.push(setTimeout(()=>{if(STEPS[step].tenant)TEN.open({auto:true});},5500));}
+function openTenantDemo(){
+  if(!STEPS[step].tenant)setStep(pathSteps.tenant,true);
+  flyTo(screenView(),true);
+  stBody.querySelector('[data-open-tenant]').focus({preventScroll:true});
+  TEN.open({auto:!reduceMotion});
+}
 function appsList(){
   const selected=stPart>0?SECTIONS[stPart-1]:null;
   return '<p class="prog">Choose an application · <b>'+seen.size+' of '+SECTIONS.length+' explored</b></p>'+
@@ -1625,7 +1637,7 @@ function setStep(i,instant,atEnd){step=clamp(i,0,STEPS.length-1);const s=STEPS[s
   if(s.apps||s.stages){setStage(stPart,instant);return;}
   renderStory();
   if(s.biz2d){bizEnter(instant);return;}
-  if(s.tenant)tenantSequence(instant);else if(s.intro)introSequence(instant);else flyTo(s.view,instant,s.dur);}
+  if(s.tenant)flyTo(nearScreen(),instant);else if(s.intro)introSequence(instant);else flyTo(s.view,instant,s.dur);}
 function introSequence(instant){clearTen();const d=instant||reduceMotion?0:3400;flyTo(HWV,instant||reduceMotion,d);if(reduceMotion)return;tenTimers.push(setTimeout(()=>{if(STEPS[step].intro)flyTo(INTROV,false,4200);},d+4200));}
 let tw=null,lastView=null;
 function flyTo(v,instant,dur){lastView=v;const close=!!v.close;const fitK=!close&&camera.aspect<1.25?Math.min(1.8,1.25/camera.aspect):1;
@@ -1642,7 +1654,7 @@ function tween(now){if(!tw)return;const k=Math.min(1,(now-tw.t0)/tw.d),e=0.5-0.5
   controls.target.copy(tg);camera.position.copy(tg).add(off);if(k>=1){camera.position.copy(tw.p1);controls.target.copy(tw.q1);tw=null;}}
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select,button,a,summary'))return;
   if(TEN.isOpen()||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight'){e.preventDefault();goNext();}else if(e.key==='ArrowLeft'){e.preventDefault();goPrev();}});
-stBody.addEventListener('click',e=>{const pb=e.target.closest('[data-part]');if(pb){const part=+pb.dataset.part;setStage(part);stBody.querySelector('[data-part="'+part+'"]').focus({preventScroll:true});return;}if(e.target.closest('[data-open-campus]')){clearTen();bizEnter(true);}if(e.target.closest('[data-open-tenant]'))tenantSequence(false);if(e.target.closest('[data-hw]')){clearTen();flyTo(HWV,false,2000);}});
+stBody.addEventListener('click',e=>{const pb=e.target.closest('[data-part]');if(pb){const part=+pb.dataset.part;setStage(part);stBody.querySelector('[data-part="'+part+'"]').focus({preventScroll:true});return;}if(e.target.closest('[data-open-campus]')){clearTen();bizEnter(true);}if(e.target.closest('[data-open-tenant]'))openTenantDemo();if(e.target.closest('[data-hw]')){clearTen();flyTo(HWV,false,2000);}});
 
 
 /* ---------- Panel views and the section waterfall ---------- */
@@ -2091,6 +2103,14 @@ function navigatePath(){
 }
 window.addEventListener('hashchange',navigatePath);
 document.querySelectorAll('[data-path]').forEach(a=>a.addEventListener('click',e=>{
+  if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)return;
+  if(a.dataset.path==='tenant'){
+    e.preventDefault();
+    if(location.hash!==a.hash)history.pushState(null,'',a.hash);
+    navigatePath();
+    openTenantDemo();
+    return;
+  }
   if(a.hash===location.hash){e.preventDefault();navigatePath();}
 }));
 const viewOptions=document.getElementById('viewOptions');
