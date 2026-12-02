@@ -270,8 +270,9 @@ table.ben th{font-weight:700;white-space:nowrap}
 #bizOv button:hover{color:#F2F5FA;border-color:#B8C3D4}
 #bizOv :focus-visible{outline:2px solid #5FD3F3;outline-offset:2px}
 #bizOv .bz-figure:focus-visible{outline-offset:-3px}
-#bizOv .bz-nav span{padding:5px 9px;color:#B8C3D4}
-#bizOv .bz-nav [aria-current="step"]{color:#fff;border-bottom:2px solid #E07A3E}
+#bizOv .bz-nav button{padding:5px 9px;border:0;border-bottom:2px solid transparent;border-radius:0}
+#bizOv .bz-nav button:hover{background:#1A2638}
+#bizOv .bz-nav [aria-current="step"]{color:#fff;border-bottom-color:#E07A3E}
 #bizOv .bz-exit{color:#F2F5FA;border-color:#E07A3E}
 #bizOv .bz-stage{display:flex;flex-direction:column;flex:1;min-height:14rem}
 #bizOv .bz-figure{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
@@ -1404,7 +1405,7 @@ const logo=(document.querySelector('.logo')||{}).src||'';
 const root=document.createElement('dialog');root.id='bizOv';root.setAttribute('aria-labelledby','bizTitle');
 const mk=(id,c)=>`<marker id="bzm${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
 root.innerHTML=`<div class="bz-head"><img src="${logo}" alt="CoFiber"><span class="bz-t" id="bizTitle">Inside the CoFiber campus · Business dynamics</span>
-    <div class="bz-nav">${CH.map(c=>`<span>${c.nav}</span>`).join('')}</div><button type="button" class="bz-exit">Back to the story</button></div>
+    <nav class="bz-nav" aria-label="Business dynamics chapters">${CH.map(c=>`<button type="button">${c.nav}</button>`).join('')}</nav><button type="button" class="bz-exit">Back to the story</button></div>
   <div class="bz-stage"><div class="bz-figure" role="region" aria-label="Business diagram" tabindex="0">
     <svg viewBox="0 0 1600 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="CoFiber's two-sided business model and the DFOS ecosystem and marketplace">
     <defs>${mk('s',SVC)}${mk('p',PAY)}</defs><g class="bz-grp">${tiers()}</g><g class="bz-grp">${ring()}</g></svg></div>
@@ -1415,7 +1416,7 @@ document.body.appendChild(root);
 const select = selector => root.querySelector(selector);
 const groups = root.querySelectorAll('.bz-grp');
 const reveals = root.querySelectorAll('[data-r]');
-const sectionNames = root.querySelectorAll('.bz-nav span');
+const chapterButtons = root.querySelectorAll('.bz-nav button');
 const figure = select('.bz-figure');
 const caption = select('.bz-caption');
 const status = select('.bz-cnt');
@@ -1437,9 +1438,9 @@ function showReveal() {
   const chapter = CH[section];
   const line = chapter.lines[reveal];
   groups.forEach((group, i) => group.classList.toggle('cur', i === chapter.g));
-  sectionNames.forEach((name, i) => {
-    if (i === section) name.setAttribute('aria-current', 'step');
-    else name.removeAttribute('aria-current');
+  chapterButtons.forEach((button, i) => {
+    if (i === section) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
   });
   reveals.forEach(element => {
     const currentSection = Number(element.dataset.c) === section;
@@ -1484,11 +1485,19 @@ function setPlaying(value) {
   schedulePlayback();
 }
 playButton.addEventListener('click', () => setPlaying(!playing));
+function startChapter(index) {
+  section = index;
+  reveal = 0;
+  showReveal();
+}
+chapterButtons.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    if (index !== section) startChapter(index);
+  });
+});
 nextButton.addEventListener('click', () => {
   if (section + 1 < CH.length) {
-    section++;
-    reveal = 0;
-    showReveal();
+    startChapter(section + 1);
     playButton.focus({preventScroll:true});
     return;
   }
@@ -1498,7 +1507,7 @@ document.addEventListener('visibilitychange', schedulePlayback);
 root.addEventListener('keydown', e => {
   e.stopPropagation();
   if (e.key !== 'Tab') return;
-  const first = select('.bz-exit');
+  const first = chapterButtons[0];
   const last = waitingAtEnd ? nextButton : playButton;
   if (e.shiftKey && e.target === first) { e.preventDefault(); last.focus(); }
   else if (!e.shiftKey && e.target === last) { e.preventDefault(); first.focus(); }
