@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: dark brand band with a Today / With FiberVM switch and a context-layer switch, full-bleed 3D stage; the story card (left) and the comparison card (top right) overlay the stage, retract on demand, and stack below it on phones. */
+/* The story and waterfall panels overlay the 3D stage and stack below it on phones. */
 :root{
   --bg:#FBF9F4; --panel:rgba(251,249,244,.97); --panel-solid:#FBF9F4; --fg:#1C1815; --muted:#6B6259;
   --line:#E4DDD0; --chip:#F5F1E8; --accent:#BF4B1A; --accent-ink:#FFFFFF; --today:#8A5A2B; --vm:#BD5D29;
@@ -59,7 +59,6 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px
 .seg{display:flex}
 .seg .btn{border-radius:0}.seg .btn:first-child{border-radius:6px 0 0 6px}.seg .btn:last-child{border-radius:0 6px 6px 0;border-left:0}
 .bar .seg .btn[aria-pressed="true"]{background:#E07A3E;border-color:#E07A3E;color:#141E2E}
-.modeseg .btn{font-size:14px;padding:9px 14px}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn:disabled{opacity:.45;cursor:default}
 .btn:focus-visible,.dots button:focus-visible,.hidebtn:focus-visible,.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -259,8 +258,59 @@ table.ben th{font-weight:700;white-space:nowrap}
   .tenant .t-close{position:sticky;display:block;margin-left:auto;margin-right:12px}
 }
 
+/* business part shown inside the CoFiber campus: a fixed night palette, scoped to its own layer */
+#bizOv{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0B1220;color:#F2F5FA;overflow:auto;overscroll-behavior:contain;font-family:"Calibri","Carlito",system-ui,"Segoe UI",sans-serif}
+#bizOv[open]{display:flex;flex-direction:column}
+#bizOv::backdrop{background:#0B1220}
+#bizOv .bz-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(2vw,16px);padding-top:max(10px,env(safe-area-inset-top,0px));border-bottom:1px solid #22314A}
+#bizOv .bz-head img{height:28px;width:auto}
+#bizOv .bz-t{font-size:18px;font-weight:700}
+#bizOv .bz-nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+#bizOv button{font:600 14px/1 "Calibri","Carlito",system-ui,sans-serif;color:#B8C3D4;background:transparent;border:1px solid #2E405E;border-radius:999px;padding:9px 14px;cursor:pointer;min-height:36px}
+#bizOv button:hover{color:#F2F5FA;border-color:#B8C3D4}
+#bizOv :focus-visible{outline:2px solid #5FD3F3;outline-offset:2px}
+#bizOv .bz-figure:focus-visible{outline-offset:-3px}
+#bizOv .bz-nav span{padding:5px 9px;color:#B8C3D4}
+#bizOv .bz-nav [aria-current="step"]{color:#fff;border-bottom:2px solid #E07A3E}
+#bizOv .bz-exit{color:#F2F5FA;border-color:#E07A3E}
+#bizOv .bz-stage{display:flex;flex-direction:column;flex:1;min-height:14rem}
+#bizOv .bz-figure{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+#bizOv .bz-figure svg{display:block;width:100%;height:100%}
+#bizOv .bz-footer{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding:12px max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-top:1px solid #22314A}
+#bizOv .bz-caption{margin:0;max-width:65ch;font-size:1rem;line-height:1.4}
+#bizOv svg text{font-family:"Calibri","Carlito",system-ui,sans-serif;fill:#F2F5FA}
+#bizOv .bz-grp{opacity:0;transition:opacity .7s}
+#bizOv .bz-grp.cur{opacity:1}
+#bizOv [data-r]{opacity:0;transition:opacity .7s}
+#bizOv [data-r].on{opacity:1}
+#bizOv .bz-arrow.on:not(.new){opacity:.62}
+#bizOv .bz-s{fill:#5FD3F3!important}
+#bizOv .bz-p{fill:#94D27F!important}
+#bizOv .new .bz-lab{font-weight:700}
+#bizOv .bz-fs{stroke-dasharray:14 46;animation:bzrun 1.4s linear infinite}
+#bizOv .bz-fp{stroke-dasharray:10 9;animation:bzrun 1s linear infinite}
+#bizOv .bz-ring{stroke-dasharray:8 12;animation:bzrun 2.2s linear infinite}
+@keyframes bzrun{to{stroke-dashoffset:-60}}
+#bizOv .bz-pulse{animation:bzpulse 1.8s ease-in-out infinite}
+@keyframes bzpulse{50%{opacity:.35}}
+#bizOv .bz-ctl{display:flex;align-items:center;gap:6px;background:rgba(5,9,16,.9);border:1px solid #2E405E;border-radius:12px;padding:6px}
+#bizOv .bz-ctl button{border-radius:8px;min-width:44px;min-height:40px;padding:0 12px;background:#1A2638;color:#F2F5FA;font-size:15px}
+#bizOv .bz-n{font-size:14px;color:#B8C3D4;padding:0 8px;white-space:nowrap;position:relative;min-width:230px;text-align:center}
+#bizOv .bz-n i{position:absolute;left:8px;right:8px;bottom:-5px;height:2px;background:#2E405E;border-radius:2px;overflow:hidden}
+#bizOv .bz-n b{display:block;height:100%;width:0;background:#E07A3E}
+#bizOv .bz-ctl .bz-next{background:#BD5D29;border-color:#E07A3E;padding:0 4px}
+@media (max-width:820px){
+  #bizOv .bz-head{gap:8px 12px}
+  #bizOv .bz-t{flex:1;font-size:1rem}
+  #bizOv .bz-nav{order:1;width:100%;margin:0}
+  #bizOv .bz-figure svg{width:max(100%,64rem);height:max(100%,30.4rem)}
+  #bizOv .bz-footer{flex-direction:column;align-items:stretch;gap:8px}
+  #bizOv .bz-ctl{justify-content:center}
+  #bizOv .bz-n{min-width:0;white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){#bizOv,#bizOv [data-r],#bizOv .bz-grp{transition:none}#bizOv .bz-fs,#bizOv .bz-fp,#bizOv .bz-ring,#bizOv .bz-pulse{animation:none}}
 </style>
-<link rel="stylesheet" href="/how-it-works/site.css?v=3">
+<link rel="stylesheet" href="/how-it-works/site.css?v=6">
 
 </head>
 <body>
@@ -281,7 +331,7 @@ table.ben th{font-weight:700;white-space:nowrap}
     <noscript><p>The interactive story needs JavaScript. This overview explains the same principles.</p></noscript>
     <div class="fallback-grid">
       <article><h3>01 · Fiber sensing</h3><p>An interrogator sends pulses of light along an optical fiber. Changes in the returning light reveal vibrations and their position along the route.</p></article>
-      <article><h3>02 · Shared infrastructure</h3><p>FiberVM brings access and acquisition into a shared infrastructure layer, delivering data at different resolutions to multiple applications.</p></article>
+      <article><h3>02 · Shared infrastructure</h3><p>One CoFiber unit feeds the FiberVM campus. There, traffic, weather, and utility records are matched to the fiber by place and time. Each tenant subscribes to a full-resolution, reduced, or summary stream.</p></article>
       <article><h3>03 · The tenant experience</h3><p>Tenants explore their data streams through a waterfall view, a route map, and channel analysis. This demonstration uses synthetic data.</p></article>
     </div>
     <a class="access-link" href="/#contact">Talk to us about early access ↗</a>
@@ -293,7 +343,6 @@ table.ben th{font-weight:700;white-space:nowrap}
       <a href="#tenant" data-path="tenant" id="btnTenant"><span>03</span>Explore the tenant demo</a>
     </nav>
     <div class="tools">
-      <div class="seg modeseg" role="group" aria-label="Model shown"><button class="btn" id="modeToday" type="button" aria-pressed="true">Today</button><button class="btn" id="modeVM" type="button" aria-pressed="false">With FiberVM</button></div>
       <details class="view-options" id="viewOptions"><summary>View controls</summary><div class="view-menu">
         <p>Camera &amp; display</p>
         <div class="seg" role="group" aria-label="Drag action"><button class="btn touch-scroll" id="dragScroll" type="button" aria-pressed="false">Scroll page</button><button class="btn" id="dragRotate" type="button" aria-pressed="true">Rotate</button><button class="btn" id="dragPan" type="button" aria-pressed="false">Pan</button></div>
@@ -316,7 +365,7 @@ table.ben th{font-weight:700;white-space:nowrap}
     <button class="tab tab-left" id="tabStory" type="button" hidden>Show story</button>
     <button class="tab tab-right" id="tabSide" type="button" hidden>Show panel</button>
     <section class="card story" id="story" aria-live="polite">
-      <div class="cardhead"><div class="eyebrow" id="stEyebrow">Step 1 of 8</div><button class="hidebtn" id="hideStory" type="button" aria-label="Hide the story panel">Hide</button></div>
+      <div class="cardhead"><div class="eyebrow" id="stEyebrow">Step 1 of 10</div><button class="hidebtn" id="hideStory" type="button" aria-label="Hide the story panel">Hide</button></div>
       <h2 id="stTitle" tabindex="-1"></h2>
       <div class="body" id="stBody"></div>
       <div class="storynav">
@@ -331,7 +380,7 @@ table.ben th{font-weight:700;white-space:nowrap}
         <div class="wfname" id="wfName"></div>
         <canvas id="wf" aria-label="Waterfall view of the selected section"></canvas>
         <div class="axis"><span>0 km</span><span>distance along the fiber</span><span id="wfEnd"></span></div>
-        <p class="cap">Synthetic signal. Time runs downward. Sections are selected in step 3.</p>
+        <p class="cap">Synthetic signal. Time runs downward. Sections are selected in step 4.</p>
       </div>
     </aside>
   </main>
@@ -657,6 +706,31 @@ const MB={x:-25,half:7,ramp:8,H:0.9};const mainBridgeY=x=>bridgeProf(x-MB.x,MB.h
 const AVE=road([[60,4],[60,40],[60,70],[60,92]],5,true);[32,56,78].forEach(z=>road([[42,z],[96,z]],3.5,false));
 const HWY=road([[103,170],[103,60],[103,-40],[103,-230]],12,true);
 road([[62,1.5],[103,1.5]],5,true);
+/* highway tunnel: a ridge crosses the highway; the highway and the fiber beside it pass through a bore with portals at both ends */
+const TUN={x0:95.5,x1:110.5,z0:-60,z1:-24,h:6.2};
+const tunM=new THREE.MeshStandardMaterial({color:0x2B3346,flatShading:true,roughness:1,transparent:true,opacity:1});
+const tunParts=[];
+/* the ridge is a terrain surface; over the highway corridor it is cut away outside the portals, so vehicles enter under the ridge */
+const RIDGE={x:107,z:-42,w:84,d:56,H:22};
+function ridgeH(x,z){const dx=(x-RIDGE.x)/(RIDGE.w/2),dz=(z-RIDGE.z)/(RIDGE.d/2);if(Math.abs(dx)>1||Math.abs(dz)>1)return 0;
+  let h=RIDGE.H*(1-dx*dx*0.9-dz*dz*1.15)+1.6*Math.sin(x*0.31+1)*Math.cos(z*0.27)+1.1*Math.sin(x*0.13-z*0.19);return Math.max(0,h);}
+{const RX=RIDGE.x,RZ=RIDGE.z,RW=RIDGE.w,RD=RIDGE.d;const g=new THREE.PlaneGeometry(RW,RD,84,56);g.rotateX(-Math.PI/2);const pa=g.attributes.position;
+  for(let i=0;i<pa.count;i++){const x=pa.getX(i)+RX,z=pa.getZ(i)+RZ;
+    let h=ridgeH(x,z);
+    const inBore=Math.abs(x-103)<9.5;if(inBore&&(z<TUN.z0||z>TUN.z1))h=0;if(h<0.4)h=-0.2;pa.setY(i,h);}
+  g.computeVertexNormals();const m=new THREE.Mesh(g,tunM);m.position.set(RX,0,RZ);scene.add(m);tunParts.push(m);}
+const tunHole=new THREE.Path();tunHole.moveTo(TUN.x0,0);tunHole.lineTo(TUN.x0,TUN.h-2.2);tunHole.absarc((TUN.x0+TUN.x1)/2,TUN.h-2.2,(TUN.x1-TUN.x0)/2,Math.PI,0,true);tunHole.lineTo(TUN.x1,0);tunHole.closePath();
+/* concrete portal headwalls with dark openings */
+{const portM=new THREE.MeshStandardMaterial({color:0x9AA1AC,roughness:.8});
+  [TUN.z0,TUN.z1].forEach((z,k)=>{const ps=new THREE.Shape();ps.moveTo(TUN.x0-4,0);ps.lineTo(TUN.x0-4,TUN.h+4.5);ps.lineTo(TUN.x1+4,TUN.h+4.5);ps.lineTo(TUN.x1+4,0);ps.closePath();ps.holes.push(tunHole);
+    const pg=new THREE.ExtrudeGeometry(ps,{depth:1.2,bevelEnabled:false,curveSegments:24});const pm=new THREE.Mesh(pg,portM);pm.position.z=k?z-0.6:z-0.6;scene.add(pm);
+    const sign=new THREE.Mesh(new THREE.PlaneGeometry(5,0.9),new THREE.MeshBasicMaterial({color:0x2F7A3A}));sign.position.set((TUN.x0+TUN.x1)/2,TUN.h+1.6,k?z+0.62:z-0.62);sign.rotation.y=k?0:Math.PI;scene.add(sign);});}
+/* tunnel lighting along the crown, seen when the ridge is shown transparent */
+const tunLights=[];for(let z=TUN.z0+2;z<TUN.z1;z+=3){const l=sprite(0xFFD98A);l.position.set(103,TUN.h-0.4,z);l.scale.setScalar(1.4);l.visible=false;tunLights.push(l);}
+/* a vehicle stopped on the tunnel shoulder, with flashing hazard lights */
+const stopCar=makeCar(0xB9C3D3);stopCar.scale.setScalar(1.3);stopCar.position.set(108.2,0.05,-44);stopCar.lookAt(108.2,0.05,-45);scene.add(stopCar);
+const hazL=[-0.4,0.4].map(dx=>{const h=sprite(0xFFB020);h.scale.setScalar(1.2);return h;});
+const stopP=t=>fract(t/30);
 /* hill road: leaves the highway at a junction, crosses the railway, follows the fiber through the hills, passes the data center
    and the front of the fiber owner's building, and joins Main Street at the bridge */
 const ROAD=road([[97,-86],[80,-88.5],[50,-89],[20,-89],[6,-91],[-2,-97],[-5,-104],[-8,-112],[-15,-120],[-27,-125],[-40,-129],[-62,-135],[-82,-145],[-96,-155],[-106,-160],[-124,-153],[-139,-139],[-150,-120],[-155,-98],
@@ -696,20 +770,48 @@ function house(x,z,rot){const g=new THREE.Group();g.position.set(x,0,z);g.rotati
 for(let z=12;z<90;z+=7){house(54,z,Math.PI/2);if(z>30)house(46,z,-Math.PI/2);}
 for(let k=0;k<70;k++){const x=40+rnd()*58,z=8+rnd()*68;if(Math.abs(x-60)<4||[32,56,78].some(r=>Math.abs(z-r)<3))continue;makeTree(x,z,0.6+rnd()*0.4,false);}
 for(let k=0;k<26;k++){makeTree(-92+rnd()*44,22+rnd()*40,0.8+rnd()*0.5,false);}
-/* energy corridor: buried pipeline with marker posts, and a power transmission line beside it */
+/* energy corridor: buried pipeline with marker posts */
 flat(200,10,60,88,0x1B2620);
 const pipeM=new THREE.MeshStandardMaterial({color:0x5D6E86,metalness:.45,roughness:.45});
 cyl(scene,0.45,0.45,200,pipeM,60,0.2,88,0,0,Math.PI/2);
 for(let x=-34;x<160;x+=10){cyl(scene,0.07,0.07,1.4,mat(0xE8C547),x,0.7,90.5);box(scene,0.34,0.22,0.06,mat(0xE07A3E),x,1.4,90.5);}
 box(scene,6,3,4,new THREE.MeshStandardMaterial({color:0x56607A}),30,1.5,92);cyl(scene,0.6,0.6,2,M.steel,26,1,90);
-const towerM=new THREE.MeshStandardMaterial({color:0x8A93A6,metalness:.4,roughness:.5,wireframe:false});
-const TX=[];for(let x=-40;x<=160;x+=25){TX.push(x);const g=new THREE.Group();g.position.set(x,0,97);scene.add(g);
+/* power transmission line on the east side of the highway: it crosses the pipeline corridor and the tunnel ridge, and ends at a substation.
+   Between the pipeline and the tunnel the fiber loop runs in its optical ground wire (OPGW) at the tower peaks. */
+const towerM=new THREE.MeshStandardMaterial({color:0x8A93A6,metalness:.4,roughness:.5});
+const PLX=118,PL_TZ=[178,152,126,100,74,48,22,-6,-30,-54,-80],PL_PEAK=12.6;
+const PL_TY=PL_TZ.map(z=>z<-12&&z>-72?Math.max(0,ridgeH(PLX,z)-0.3):0);
+PL_TZ.forEach((z,k)=>{const g=new THREE.Group();g.position.set(PLX,PL_TY[k],z);scene.add(g);
   const leg=new THREE.Mesh(new THREE.CylinderGeometry(0.25,1.6,11,4,1,true),new THREE.MeshBasicMaterial({color:0x8A93A6,wireframe:true}));leg.position.y=5.5;g.add(leg);
-  box(g,0.2,0.2,7,towerM,0,10,0);box(g,0.2,0.2,5,towerM,0,8,0);}
+  if(PL_TY[k]>0.5){const f=new THREE.Mesh(new THREE.CylinderGeometry(1.7,2.2,3,4,1,true),new THREE.MeshBasicMaterial({color:0x8A93A6,wireframe:true}));f.position.y=-1.4;g.add(f);}
+  box(g,7,0.2,0.2,towerM,0,10,0);box(g,5,0.2,0.2,towerM,0,8,0);
+  const pk=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.3,2.6,4,1,true),new THREE.MeshBasicMaterial({color:0x8A93A6,wireframe:true}));pk.position.y=11.3;g.add(pk);
+  [-3.4,3.4,-2.4,2.4].forEach((o,ci)=>{const ins=cyl(g,0.12,0.12,0.9,mat(0xBFC6D2),o,(ci<2?10:8)-0.45,0);});});
+/* substation where the line ends, south of the ridge */
+{const SZ=-92;flat(16,10,PLX+3,SZ,0x1A2230);box(scene,16.4,1.2,0.12,mat(0x5A6478),PLX+3,0.6,SZ-5);box(scene,16.4,1.2,0.12,mat(0x5A6478),PLX+3,0.6,SZ+5);
+  [[-3,-1.5],[3,-1.5],[8,1.5]].forEach(([dx,dz],k)=>{box(scene,3,3,2.4,new THREE.MeshStandardMaterial({color:0x6B7488}),PLX+dx,1.5,SZ+dz);cyl(scene,0.18,0.18,1.4,mat(0xBFC6D2),PLX+dx-0.8,3.6,SZ+dz);cyl(scene,0.18,0.18,1.4,mat(0xBFC6D2),PLX+dx+0.8,3.6,SZ+dz);});
+  [-6,6].forEach(dx=>{box(scene,0.25,8,0.25,towerM,PLX+dx*0.6,4,SZ+3.5);});box(scene,8,0.25,0.25,towerM,PLX,8,SZ+3.5);}
 const condM=new THREE.LineBasicMaterial({color:0x9AA3B2});
-const conductors=[[-3.4,10],[3.4,10],[-2.4,8],[2.4,8]].map(([o,y])=>{const g=new THREE.BufferGeometry();const line=new THREE.Line(g,condM);scene.add(line);return {o,y,g};});
-function swayConductors(t){conductors.forEach((c,ci)=>{const pts=[];for(let i=0;i<TX.length-1;i++)for(let k=0;k<=12;k++){const s=k/12,x=TX[i]+25*s,sw=0.25*Math.sin(t*1.3+i+ci)*4*s*(1-s);pts.push(new V3(x,c.y-1.6*4*s*(1-s),97+c.o+sw));}c.g.setFromPoints(pts);});}
+const PL_COND=[[-3.4,10],[3.4,10],[-2.4,8],[2.4,8]];
+/* one line object per span and conductor, so a single span can show its temperature */
+const PL_HOT=5; /* the span between the towers at z=48 and z=22 carries the heaviest load */
+const condSpans=[];for(let i=0;i<PL_TZ.length-1;i++)PL_COND.forEach(([o,y],ci)=>{const g=new THREE.BufferGeometry();const m=i===PL_HOT?new THREE.LineBasicMaterial({color:0x9AA3B2}):condM;const line=new THREE.Line(g,m);scene.add(line);condSpans.push({i,o,y,ci,g,m});});
+const ewG=new THREE.BufferGeometry();scene.add(new THREE.Line(ewG,condM));
+/* wind gusts along the line, and the temperature of the loaded span */
+const gust=t=>clamp(0.5+0.5*Math.sin(t*0.42)*Math.sin(t*0.17+1.3)+0.25*Math.sin(t*1.1),0,1);
+const heat=t=>0.5+0.5*Math.sin(t*0.21-0.8);
+const COLD=new THREE.Color(0x9AA3B2),HOT=new THREE.Color(0xFF7A45);
+function swayConductors(t){const gs=gust(t),ht=heat(t);
+  condSpans.forEach(c=>{const z0=PL_TZ[c.i],z1=PL_TZ[c.i+1],y0=PL_TY[c.i],y1=PL_TY[c.i+1],hot=c.i===PL_HOT,sag=1.6+(hot?1.6*ht:0),pts=[];
+    for(let k=0;k<=12;k++){const s=k/12,b=4*s*(1-s),sw=(0.25+1.5*gs)*Math.sin(t*1.3+c.i+c.ci*0.4)*b,gal=0.7*gs*Math.sin(t*2.1+c.i*0.7)*b;
+      pts.push(new V3(PLX+c.o+sw,y0+(y1-y0)*s+c.y-sag*b+gal,z0+(z1-z0)*s));}
+    c.g.setFromPoints(pts);if(hot)c.m.color.copy(COLD).lerp(HOT,0.25+0.75*ht);});
+  const ew=[];for(let i=0;i<PL_TZ.length-1;i++)for(let k=0;k<=12;k++){const s=k/12,b=4*s*(1-s);ew.push(new V3(PLX,PL_TY[i]+(PL_TY[i+1]-PL_TY[i])*s+PL_PEAK-1.1*b,PL_TZ[i]+(PL_TZ[i+1]-PL_TZ[i])*s));}ewG.setFromPoints(ew);}
 swayConductors(0);
+/* wind streaks crossing the line from west to east, denser in the gusts */
+const windP=pointsCloud(110,0xDDE6F2,1.1);windP.m.opacity=0.3;
+const heatG=[0.2,0.35,0.5,0.65,0.8].map(()=>{const h=sprite(0xFF6A3D);h.scale.setScalar(4.5);h.visible=false;return h;});
+const windSeed=[];for(let i=0;i<110;i++)windSeed.push({z:-8+rnd()*86,y:5+rnd()*12,ph:rnd()});
 /* highway traffic */
 const hwyCars=[makeTruck(),makeCar(0xC9D2E0),makeTruck(),makeCar(0x8FA3C4)];
 const roadCars=[makeCar(0xE8C547),makeTruck()];roadCars.forEach(m=>{m.scale.setScalar(1.1);scene.add(m);});hwyCars.forEach(m=>{m.scale.setScalar(1.3);scene.add(m);});
@@ -736,7 +838,17 @@ const XING=[];[[-1.6,-107.6,1],[-8.4,-100.4,-1]].forEach(([x,z,sgn])=>{const g=n
   XING.push({lamps,arm,sgn});});
 const train=[makeLoco(),makeBoxcar(0x7A4A32),makeTank(),makeHopper(0x4D5E52),makeBoxcar(0x56677F)];train.forEach(m=>{m.scale.setScalar(1.3);scene.add(m);});
 /* hills with hazards, north-west of the office */
-const cliff=hill(-105,-190,15,24,0x2E3647);hill(-140,-182,16,20);hill(-170,-150,14,18);hill(-80,-188,12,15);hill(-190,-70,12,12);
+const cliff=hill(-105,-190,15,24,0x2E3647);hill(-170,-150,14,18);hill(-80,-188,12,15);hill(-190,-70,12,12);
+/* snow-capped peak above the hill road: avalanches run down its south face across the road and the fiber */
+const AVP=new V3(-140,0,-186),AVH=34,AVR=19;
+hill(AVP.x,AVP.z,AVR,AVH,0x2F3749);
+{const cap=new THREE.Mesh(new THREE.ConeGeometry(AVR*0.42,AVH*0.42,9),new THREE.MeshStandardMaterial({color:0xE8EEF6,flatShading:true,roughness:.9}));cap.position.set(AVP.x,AVH-AVH*0.21+0.05,AVP.z);cap.scale.setScalar(1.02);scene.add(cap);}
+const AVEND=new V3(-131,0,-153);const avalP=t=>fract(t/16);
+const aval=pointsCloud(160,0xF4F8FF,1.1);aval.m.blending=THREE.NormalBlending;aval.paths=[];
+for(let i=0;i<160;i++){const sp=rnd()*2-1;aval.paths.push({st:new V3(AVP.x+sp*3,AVH*0.62,AVP.z+AVR*0.38),end:new V3(AVEND.x+sp*7+rnd()*2,0.25+rnd()*0.5,AVEND.z+(rnd()*2-1)*3.5),d:rnd()*0.12,j:rnd()});}
+const snowM=new THREE.MeshStandardMaterial({color:0xDDE5EF,flatShading:true,roughness:1});
+const avLumps=[];for(let k=0;k<22;k++){const r=0.6+rnd()*1.1,m=new THREE.Mesh(new THREE.DodecahedronGeometry(r,0),snowM),a=rnd()*6.283,d=Math.sqrt(rnd());
+  m.position.set(AVEND.x+Math.cos(a)*d*8,0,AVEND.z+Math.sin(a)*d*3.8);m.rotation.set(rnd()*3,rnd()*3,0);m.userData={sy:0.45,r,dl:rnd()*0.06};m.visible=false;scene.add(m);avLumps.push(m);}
 /* low hills with homes, in the wildfire threat zone east of the burning slope */
 const HOMEH=[[-188,-125,14,5],[-206,-139,9,3.6]];
 const domeM=new THREE.MeshStandardMaterial({color:0x2A3A2C,flatShading:true,roughness:1});
@@ -777,17 +889,25 @@ const hdd=makeHDD();hdd.g.position.set(50,0,13);hdd.g.lookAt(50,0,1.5);scene.add
 [[0xE04B4B,-2.6],[0xE8D04A,-3.1],[0x4A8FE0,-3.6]].forEach(([c,z])=>box(scene,104,0.02,0.16,basic(c),9.5,0.07,z));
 /* suburban water main leak */
 const fountain=pointsCloud(70,0x9FD3F5,0.45);fountain.m.blending=THREE.NormalBlending;
-const LEAK=new V3(57.6,0,47);
+const LEAK=new V3(10,0,-3.6);
+/* wet pavement over the leaking water main, beside Main Street */
+flat(6,2.2,LEAK.x,LEAK.z+0.4,0x24405C,0.065);
 /* gas leak on the pipeline: a plume rises from the ground above the pipe */
 const GAS=new V3(90,0,88);const gasP=pointsCloud(80,0xC9D1CC,2.4);gasP.m.blending=THREE.NormalBlending;gasP.m.opacity=0.22;
 flat(5,4,GAS.x,GAS.z,0x3E3A2E,0.06);
 /* pipeline excavation */
 const excav=makeExcavator();excav.g.position.set(78,0,92.5);excav.g.lookAt(78,0,88);scene.add(excav.g);
 const dig=t=>{const s=Math.max(0,Math.sin(t*1.6));return s*s*s;};
+/* inspection pig travelling through the pipeline from a launcher (west) to a receiver (east) */
+const pigX=t=>30+fract(t/22)*110;
+const pig=new THREE.Group();scene.add(pig);cyl(pig,0.32,0.32,1.1,new THREE.MeshStandardMaterial({color:0xE2A92B,emissive:0xE2A92B,emissiveIntensity:0.6}),0,0,0,0,0,Math.PI/2);
+const pigGlow=sprite(0xFFC857);pigGlow.scale.setScalar(2.4);
+const pipeTrap=x=>{const g=new THREE.Group();g.position.set(x,0,88);scene.add(g);cyl(g,0.65,0.65,4,M.steel,0,0.45,0,0,0,Math.PI/2);box(g,0.5,1.2,0.5,mat(0xB8433A),x<60?-1.2:1.2,1.1,0);cyl(g,0.12,0.12,1.4,M.steel,0,1.2,0);return g;};
+pipeTrap(26);pipeTrap(144);
 
 /* ---------- The fiber loop: one cable that passes every infrastructure ---------- */
-const LOOP=curve([[-43,-23],[-38.5,-13],[-36,-3.5],[-25,-1.5],[-12,-1.5],[10,-1.5],[30,-1.5],[50,-1.5],[57.5,4],[57.5,20],[57.5,45],[57.5,70],[60,84.5],[72,84.5],[88,84.5],[98,79],
-  [98.5,50],[98.5,20],[98.5,-10],[98.5,-40],[98.5,-70],[95,-92],[80,-98],[50,-98],[20,-98],[0,-98],[-14,-110],[-17,-128],[-8,-140],[-1,3,-146],[-3,8.3,-150],[-25,8.3,-150],[-47,8.3,-150],[-52,3,-153],
+const LOOP=curve([[-43,-23],[-38.5,-13],[-36,-3.5],[-25,-1.5],[-12,-1.5],[10,-1.5],[30,-1.5],[50,-1.5],[57.5,4],[57.5,20],[57.5,45],[57.5,70],[60,84.5],[72,84.5],[88,84.5],[100,83],[110,80],[116.6,77.2],[117.7,0.4,75],[118,6,74.3],[118,11.8,74.1],[118,12.6,73.2],
+  [118,11.5,61],[118,12.6,48],[118,11.5,35],[118,12.6,22],[118,11.5,8],[118,12.6,-5.2],[118,11.8,-6.1],[118,6,-6.4],[117.7,0.4,-7.2],[115,-10],[107,-13],[100,-16.5],[98.5,-22],[98.5,-40],[98.5,-70],[95,-92],[80,-98],[50,-98],[20,-98],[0,-98],[-14,-110],[-17,-128],[-8,-140],[-1,3,-146],[-3,8.3,-150],[-25,8.3,-150],[-47,8.3,-150],[-52,3,-153],
   [-58,-158],[-80,-166],[-105,-168],[-128,-160],[-146,-144],[-158,-120],[-163,-95],[-163,-65],[-158,-40],[-146,-30],[-145,-13],[-136,-8.5],[-110,-8.5],[-90,-9.5],[-77.5,-10.5]]);
 const LLEN=LOOP.getLength();
 scene.add(new THREE.Mesh(new THREE.TubeGeometry(LOOP,1400,0.2,8,false),basic(ORANGE)));
@@ -800,7 +920,7 @@ function nearestU(x,z){const key=x+','+z;const c=NU_CACHE.get(key);if(c!==undefi
 const kmAt=u=>u*LLEN*KM_PER_UNIT;
 addLabel(new V3(0,1.2,-104),'<b>One fiber loop</b><span>About '+Math.round(LLEN*KM_PER_UNIT)+' km, owned by the telecom operator</span>','',{});
 /* infrastructure labels */
-[['Main Street bridge',-25,6,4],['Downtown utility corridor',22,6,-8],['Suburban water main',66,4,40],['Energy pipeline and power line',40,4,104],['Highway',112,4,-20],['Rail corridor',50,4,-110],['Hill road',30,3,-84],['River and dam',-25,12,-160],['Environmental hazards',-130,6,-135],['Data center',-163,6,-34]]
+[['Main Street bridge',-25,6,4],['Downtown utility corridor',22,6,-8],['Suburbs',76,4,44],['Energy pipeline',40,4,104],['Power line',130,14,48],['Highway',103,3,58],['Highway tunnel',103,19,-42],['Rail corridor',50,4,-110],['Hill road',30,3,-84],['River and dam',-25,12,-160],['Environmental hazards',-130,6,-135],['Data center',-163,6,-34]]
   .forEach(([n,x,y,z])=>addLabel(new V3(x,y,z),n,'corr'));
 
 /* ---------- Incidents and their detection on the fiber ---------- */
@@ -814,23 +934,30 @@ const TRAIN_LEN=5*3.2;const trainAt=(x,t)=>{const tx=trainX(t);return x>tx-1.5&&
 const XGATE=t=>{const tx=trainX(t);return tx<24&&tx+TRAIN_LEN>-22;};
 const RU=[];for(let i=0;i<=RS;i+=2){const p=RPTS[i],u=nearestU(p.x,p.z),q=loopAt(u);RU.push({u,near:Math.hypot(q.x-p.x,q.z-p.z)<12});}
 const roadS=[t=>fract(t/46),t=>1-fract(t/38+0.35)];
+const uP0=nearestU(60,84.5),uP1=nearestU(88,84.5),uPig=x=>uP0+(x-60)/28*(uP1-uP0);
+const uT0=nearestU(98.5,TUN.z1),uT1=nearestU(98.5,TUN.z0);
 const drillA=t=>fract(t/20),rockP=t=>fract(t/9),eleOff=t=>-12+24*fract(t/26),mooseOff=t=>-10+22*fract(t/18);
-const uMain0=nearestU(-38,-1.5),uMain1=nearestU(50,-1.5),uH0=nearestU(98.5,79),uH1=nearestU(98.5,-70),uR0=nearestU(95,-92),uR1=nearestU(0,-98);
-const uMainX=x=>uMain0+(x+38)/88*(uMain1-uMain0),uHwyZ=z=>uH0+(79-z)/149*(uH1-uH0),uRailX=x=>uR0+(95-x)/95*(uR1-uR0);
+const uMain0=nearestU(-38,-1.5),uMain1=nearestU(50,-1.5),uH0=nearestU(98.5,-22),uH1=nearestU(98.5,-70),uR0=nearestU(95,-92),uR1=nearestU(0,-98);
+const uMainX=x=>uMain0+(x+38)/88*(uMain1-uMain0),uHwyZ=z=>uH0+(-22-clamp(z,-70,-22))/48*(uH1-uH0),uRailX=x=>uR0+(95-x)/95*(uR1-uR0);
 const EVENTS=[
   {sec:'B',name:'Vehicle on the bridge',u:t=>uMainX(mainX(t)),w:0.0015,a:t=>mainX(t)>-34&&mainX(t)<-16?1:0},
   {sec:'B',name:'Bridge deck vibration',u:()=>nearestU(-25,-1.5),w:0.004,a:t=>mainX(t)>-34&&mainX(t)<-10?0.55*(0.6+0.4*Math.sin(t*22)):0},
   {sec:'U',name:'Traffic on Main Street',u:t=>uMainX(mainX(t)),w:0.0015,a:t=>mainX(t)>=-16&&mainX(t)<52?0.7:0},
   {sec:'U',name:'Directional drilling',u:()=>nearestU(50,-1.5),w:0.0025,a:t=>0.15+0.85*drillA(t)},
-  {sec:'W',name:'Water-main leak',u:()=>nearestU(LEAK.x,LEAK.z),w:0.003,a:t=>0.45+0.25*Math.sin(t*2.3)},
+  {sec:'U',name:'Water-main leak',u:()=>nearestU(LEAK.x,-1.5),w:0.003,a:t=>0.45+0.25*Math.sin(t*2.3)},
   {sec:'P',name:'Excavation near the pipeline',u:()=>nearestU(78,84.5),w:0.002,a:t=>dig(t)},
+  {sec:'P',name:'Inspection pig',u:t=>uPig(clamp(pigX(t),60,96)),w:0.0018,a:t=>{const x=pigX(t);return x>60&&x<96?0.45+0.5*Math.pow(Math.max(0,Math.sin(t*14)),8):0;}},
   {sec:'P',name:'Gas leak',u:()=>nearestU(GAS.x,84.5),w:0.0025,a:t=>0.5+0.15*Math.sin(t*1.7)+0.15*Math.random()},
-  ...hwyZ.map((f,i)=>({sec:'H',name:'Highway traffic',u:t=>uHwyZ(f(t)),w:0.0015,a:t=>(f(t)<79&&f(t)>-70)?(i%2?0.6:0.85):0})),
+  ...hwyZ.map((f,i)=>({sec:'T',name:'Traffic through the tunnel',u:t=>uHwyZ(f(t)),w:0.0015,a:t=>(f(t)<-20&&f(t)>-70)?(i%2?0.6:0.85):0})),
+  ...[61,35,8].map((z,k)=>({sec:'L',name:'Wind on the conductors',u:()=>nearestU(PLX,z),w:0.0055,a:t=>{const g=gust(t);return g>0.15?g*(0.45+0.55*Math.pow(Math.abs(Math.sin(t*(2.2+k*0.6)+k)),3)):0;}})),
+  {sec:'L',name:'Conductor temperature',u:()=>nearestU(PLX,35),w:0.0065,a:t=>0.22+0.4*heat(t)},
   {sec:'R',name:'Freight train',range:t=>[uRailX(clamp(trainX(t),0,95)),uRailX(clamp(trainX(t)+16,0,95))],u:t=>uRailX(clamp(trainX(t)+8,0,95)),w:0.002,a:t=>trainX(t)<95&&trainX(t)+16>0?0.55:0},
   {sec:'R',name:'Broken rail',u:()=>uRailX(BRK),w:0.0012,a:t=>trainAt(BRK,t)?0.55+0.45*Math.pow(Math.max(0,Math.sin(t*38)),6):0},
   ...roadS.map(f=>({sec:'Z',name:'Traffic on the hill road',u:t=>RU[Math.round(f(t)*(RU.length-1))].u,w:0.0015,a:t=>RU[Math.round(f(t)*(RU.length-1))].near?0.6:0})),
   {sec:'D',name:'Spillway flow',u:()=>nearestU(-25,-150),w:0.006,a:t=>0.35+0.15*Math.random()},
   {sec:'Z',name:'Rockfall',u:()=>nearestU(-105,-168),w:0.004,a:t=>{const p=rockP(t);return p>0.3&&p<0.45?1-(p-0.3)/0.15:0;}},
+  {sec:'Z',name:'Avalanche',u:()=>nearestU(AVEND.x,AVEND.z),w:0.009,a:t=>{const p=avalP(t);return p>0.18&&p<0.42?(p<0.3?1:1-(p-0.3)/0.12)*(0.7+0.3*Math.random()):0;}},
+  {sec:'T',name:'Vehicle stopping in the tunnel',u:()=>nearestU(98.5,-44),w:0.002,a:t=>{const p=stopP(t);return p>0.2&&p<0.24?1:(p>=0.24&&p<0.8?0.3+0.1*Math.sin(t*30):0);}},
   {sec:'Z',name:'Wildfire',u:()=>nearestU(BURN.x,BURN.z),w:0.006,a:t=>0.3+0.15*Math.sin(t*3)},
   {sec:'Z',name:'Elephants crossing',u:()=>nearestU(-163,-78),w:0.002,a:t=>{const e=eleOff(t);return Math.exp(-(e/3.5)*(e/3.5))*(0.4+0.6*Math.pow(Math.max(0,Math.sin(t*0.8*Math.PI*2)),4));}},
   {sec:'Z',name:'Moose crossing',u:()=>nearestU(-161,-52),w:0.002,a:t=>{const m=mooseOff(t);return Math.exp(-(m/2.5)*(m/2.5))*(0.4+0.6*Math.pow(Math.max(0,Math.sin(t*1.35*Math.PI*2)),4));}},
@@ -838,8 +965,12 @@ const EVENTS=[
 ];
 const DET=0x5FD3F3;
 EVENTS.forEach(e=>{e.spark=sprite(DET);e.core=sprite(0xFFFFFF);e.ring=new THREE.Mesh(new THREE.RingGeometry(0.9,1.1,40),new THREE.MeshBasicMaterial({color:DET,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));e.ring.rotation.x=-Math.PI/2;scene.add(e.ring);});
-const evLabels=[['Excavator in the pipeline right-of-way',78,4.8,93],['Directional drill in a construction lot',50,4.8,13],['Water-main leak',LEAK.x+2,3,LEAK.z],['Gas leak',GAS.x,4.6,GAS.z],['Broken rail',BRK,2.6,-103.3],['Level crossing',-5,4,-104],['Homes in the wildfire threat zone',-192,12,-130],['Rockfall',-105,6,-172],['Wildfire near homes',BURN.x,9,BURN.z],['Animal crossing',-165,5,-66],['Fence climbing',-147,3.5,-10]]
+const evLabels=[['Excavator in the pipeline right-of-way',78,4.8,93],['Directional drill in a construction lot',50,4.8,13],['Water-main leak',LEAK.x,3.2,LEAK.z],['Avalanche path',AVEND.x-4,6,AVEND.z-6],['Pig launcher',26,3,88],['Pig receiver',144,3,88],['Gas leak',GAS.x,4.6,GAS.z],['Broken rail',BRK,2.6,-103.3],['Level crossing',-5,4,-104],['Homes in the wildfire threat zone',-192,12,-130],['Rockfall',-105,6,-172],['Wildfire near homes',BURN.x,9,BURN.z],['Animal crossing',-165,5,-66],['Fence climbing',-147,3.5,-10]]
   .map(([n,x,y,z])=>addLabel(new V3(x,y,z),n,'ev',{near:200}));
+const pigLabel=addLabel(new V3(),'Inspection pig','ev',{near:200});
+const windLbl=addLabel(new V3(PLX,20,61),'Wind gusts along the spans','ev',{near:200});
+const hotLbl=addLabel(new V3(PLX,15.5,35),'Loaded span: temperature and sag','ev',{near:200});
+const stopLbl=addLabel(new V3(108.2,3.6,-44),'Vehicle stopped in the tunnel','ev',{near:200});
 function signalU(u,t){let v=0;for(const e of EVENTS){const a=e.a(t);if(a<=0.01)continue;
     if(e.range){const [p,q]=e.range(t),lo=Math.min(p,q),hi=Math.max(p,q);if(u>lo&&u<hi)v+=a*(0.5+0.5*Math.random());continue;}
     const d=(u-e.u(t))/e.w;if(d*d<16)v+=a*Math.exp(-0.5*d*d)*(0.65+0.35*Math.random());}
@@ -849,7 +980,13 @@ function signalU(u,t){let v=0;for(const e of EVENTS){const a=e.a(t);if(a<=0.01)c
 const pulseS=sprite(0xFF7A2E);pulseS.scale.setScalar(5);const pulseC=sprite(0xFFE0C0);pulseC.scale.setScalar(2);
 const NB=600,back=pointsCloud(NB,DET,0.9),bp=[];for(let i=0;i<NB;i++)bp.push({u0:0,t0:-99});let bpi=0;
 let pulseSpeed=1/7,pulseT0=0,dfosOn=0;
-function updateLight(t,dt){const u=fract((t-pulseT0)*pulseSpeed);const p=loopAt(u);pulseS.position.set(p.x,p.y+0.6,p.z);pulseC.position.copy(pulseS.position);
+/* communications traffic: light carrying phone, internet and mobile data in both directions; shown when the loop is introduced as a telecom network */
+const NCOM=320,comm=pointsCloud(NCOM,0xCFE6FF,0.8),commSeed=[];for(let i=0;i<NCOM;i++)commSeed.push({u:rnd(),dir:i%2?1:-1,v:0.012+rnd()*0.01,burst:Math.floor(rnd()*24)});
+let commsT=0,commsOn=0;
+function updateLight(t,dt){commsOn+= (commsT-commsOn)*(running?Math.min(1,dt*1.5):1);const sense=1-commsOn;
+  comm.pts.visible=commsOn>0.01;if(comm.pts.visible){for(let i=0;i<NCOM;i++){const c=commSeed[i],u=fract(c.u+c.dir*c.v*t),q=loopAt(u),on=((t*0.6+c.burst/24)%1)<0.7;comm.arr.set(on?[q.x,q.y+0.5+(c.dir>0?0.25:-0.05),q.z]:[0,-80,0],i*3);}comm.g.attributes.position.needsUpdate=true;comm.m.opacity=0.9*commsOn;}
+  pulseS.visible=pulseC.visible=sense>0.05;
+  const u=fract((t-pulseT0)*pulseSpeed);const p=loopAt(u);pulseS.position.set(p.x,p.y+0.6,p.z);pulseC.position.copy(pulseS.position);
   pulseS.material.opacity=0.7+0.3*Math.sin(t*20);
   if(dfosOn>0.5){const n=Math.ceil(dt*90);for(let k=0;k<n;k++){bp[bpi]={u0:u-rnd()*pulseSpeed*dt,t0:t,j:rnd()};bpi=(bpi+1)%NB;}}
   for(let i=0;i<NB;i++){const b=bp[i],ub=b.u0-pulseSpeed*(t-b.t0);if(ub<0||t-b.t0>1/pulseSpeed){back.arr.set([0,-80,0],i*3);continue;}const q=loopAt(ub);back.arr.set([q.x,q.y+0.9+0.3*(b.j-0.5),q.z],i*3);}
@@ -862,11 +999,19 @@ function updateTown(t,dt){
   const tx=trainX(t);train.forEach((m,k)=>{const x=tx+k*3.2;m.visible=x>-200&&x<165;m.position.set(x,0.06,-104);m.lookAt(x-1,0.06,-104);});
   excav.animate(dig(t),t);hdd.animate(t);const a=drillA(t);drillHead.position.copy(hdd.g.position).lerp(DRILL_TO,a).setY(0.25);drillHead.scale.setScalar(1.3+0.6*Math.sin(t*10));
   swayConductors(t);
+  {const gs=gust(t);windP.m.opacity=0.12+0.5*gs;for(let i=0;i<110;i++){const w=windSeed[i],q=fract(t*(0.18+0.22*gs)+w.ph);windP.arr.set([PLX-26+q*52,w.y+0.6*Math.sin(q*7+i),w.z],i*3);}windP.g.attributes.position.needsUpdate=true;}
   roadCars.forEach((m,i)=>{const s=roadS[i](t),p=ROAD.getPointAt(s),tg=ROAD.getTangentAt(s),dir=i?-1:1,n=new V3(-tg.z,0,tg.x).normalize().multiplyScalar(1.2*dir);m.position.set(p.x+n.x,0.05+hillBridgeY(s),p.z+n.z);m.lookAt(m.position.x+tg.x*dir,0.05+hillBridgeY(s+dir*1/ROADL),m.position.z+tg.z*dir);});
   const gd=XGATE(t);XING.forEach(x=>{x.arm.rotation.x+=((gd?0:-1.35*x.sgn)-x.arm.rotation.x)*Math.min(1,dt*3);x.lamps.forEach((l,k)=>{l.material.opacity=gd&&((t*2.4|0)%2===k)?1:0.05;});});
   brkRing.material.opacity=0.45+0.4*Math.sin(t*4);
   for(let i=0;i<80;i++){const q=fract(t*0.35+i/80),a=i*2.39;gasP.arr.set([GAS.x+Math.cos(a)*(0.3+q*2.2)+q*2,0.2+q*7,GAS.z+Math.sin(a)*(0.3+q*1.6)],i*3);}gasP.g.attributes.position.needsUpdate=true;
   for(let i=0;i<70;i++){const q=fract(t*0.9+i/70),ang=i*2.4,r=0.6*q;fountain.arr.set([LEAK.x+Math.cos(ang)*r,0.1+q*3.2-q*q*2.6,LEAK.z+Math.sin(ang)*r],i*3);}fountain.g.attributes.position.needsUpdate=true;
+  {const px=pigX(t);pig.position.set(px,0.2,88);pigGlow.position.set(px,0.9,88);pigGlow.visible=px>28&&px<142;pigGlow.material.opacity=0.6+0.3*Math.sin(t*8);pigLabel.pos.set(px,2.6,88);pigLabel.show=pigGlow.visible;}
+  {const p=avalP(t);aval.paths.forEach((q,i)=>{const k=clamp((p-q.d)/0.28,0,1);if(p<q.d||p>0.85){aval.arr.set([0,-80,0],i*3);return;}const e=k*k;aval.arr[i*3]=q.st.x+(q.end.x-q.st.x)*e;aval.arr[i*3+2]=q.st.z+(q.end.z-q.st.z)*e;aval.arr[i*3+1]=q.st.y+(q.end.y-q.st.y)*e+(k<1?0.6*Math.sin(k*9+q.j*6):0);});aval.g.attributes.position.needsUpdate=true;
+    avLumps.forEach(m=>{const k=clamp((p-0.24-m.userData.dl)/0.08,0,1)*(p>0.75?clamp((0.85-p)/0.1,0,1):1);m.visible=k>0.02;m.scale.set(k,k*0.45,k);m.position.y=m.userData.r*0.2*k;});}
+  {const on=selSec==='L'&&STEPS[step].apps&&!STEPS[step].comms,ht=heat(t),y0=PL_TY[PL_HOT],y1=PL_TY[PL_HOT+1];windLbl.show=on&&gust(t)>0.45;hotLbl.show=on;
+    heatG.forEach((h,k)=>{const s=[0.2,0.35,0.5,0.65,0.8][k],b=4*s*(1-s);h.visible=on;h.position.set(PLX,y0+(y1-y0)*s+9-(1.6+1.6*ht)*b,PL_TZ[PL_HOT]+(PL_TZ[PL_HOT+1]-PL_TZ[PL_HOT])*s);h.material.opacity=0.12+0.3*ht;});}
+  {const ts=selSec==='T'&&STEPS[step].apps;const op=ts?0.28:1;tunM.opacity+=(op-tunM.opacity)*Math.min(1,dt*3);tunM.depthWrite=tunM.opacity>0.97;tunLights.forEach(l=>{l.visible=tunM.opacity<0.9;l.material.opacity=0.8;});
+    const p=stopP(t);stopCar.visible=p>0.2&&p<0.8;stopLbl.show=stopCar.visible&&tunM.opacity<0.9;hazL.forEach((h,k)=>{h.visible=stopCar.visible;h.position.set(108.2+(k?0.55:-0.55),0.9,-42.7);h.material.opacity=(t*2.5|0)%2?1:0.1;});}
   for(let i=0;i<150;i++){const q=fract(t*0.45+i/150);let x=-25+(((i*37)%45)/45-0.5)*7,y,z;if(q<0.7){const k=q/0.7;y=8.3-8.1*k;z=-149.8+5.8*k;}else{const k=(q-0.7)/0.3;y=0.15+0.2*Math.abs(Math.sin(t*9+i));z=-144+4*k;}spill.arr.set([x,y,z],i*3);}spill.g.attributes.position.needsUpdate=true;
   const rp=rockP(t),rEnd=new V3(-105,0,-163.5);rocks.forEach((r,k)=>{const s=(rp-k*0.04)/0.3;r.visible=rp<0.75&&s>0;if(!r.visible)return;const e=Math.min(1,s);
     const st=new V3(-105+k,15,-185);r.position.copy(st).lerp(new V3(rEnd.x+k*1.2-1,0.6,rEnd.z-1.5),Math.pow(e,1.4));r.position.y+=Math.abs(Math.sin(e*Math.PI*4))*1.5*(1-e);r.rotation.set(e*9,0,e*6);});
@@ -877,7 +1022,7 @@ function updateTown(t,dt){
   const j=jumperAt(fenceS(t));jumper.g.visible=!!j;if(j){jumper.g.position.set(j.x,j.y,-10);jumper.g.lookAt(j.x-1,j.y,-10);
     if(j.mode==='climb'){jumper.walk(t*6,0.6);jumper.arms.forEach((ar,i)=>ar.rotation.x=-2.6+0.3*Math.sin(t*6+i*3));}else if(j.mode==='drop'){jumper.walk(0,0);jumper.arms.forEach(ar=>ar.rotation.x=-1.2);}else jumper.walk(t*(j.mode==='run'?9:5.5),j.mode==='run'?0.8:0.5);}
   /* detection sparks on the fiber at every incident */
-  EVENTS.forEach(e=>{const a=e.a(t),on=a>0.03;e.spark.visible=e.core.visible=on;e.ring.material.opacity=0;if(!on)return;const p=loopAt(e.u(t));
+  EVENTS.forEach(e=>{const a=e.a(t)*(1-commsOn),on=a>0.03;e.spark.visible=e.core.visible=on;e.ring.material.opacity=0;if(!on)return;const p=loopAt(e.u(t));
     e.spark.position.set(p.x,p.y+0.7,p.z);e.core.position.copy(e.spark.position);e.spark.scale.setScalar(2.5+6*a);e.spark.material.opacity=0.35+0.65*a;e.core.scale.setScalar(0.8+1.6*a);e.core.material.opacity=0.5+0.5*a;
     const ph=fract(t*1.2+e.w*900);e.ring.position.set(p.x,p.y+0.15,p.z);e.ring.scale.setScalar(1+5*ph);e.ring.material.opacity=a>0.3?(1-ph)*0.8*a:0;});
   updateLight(t,dt);
@@ -1037,10 +1182,54 @@ class Flow{constructor(color,n,speed,size){this.n=n;this.speed=speed;const c=poi
 const arc=(a,b,lift)=>new THREE.QuadraticBezierCurve3(a,a.clone().lerp(b,0.5).add(new V3(0,lift,0)),b);
 PROV.forEach(p=>{p.fToday=new Flow(p.color,10,0.32,0.6);p.fVM=new Flow(p.color,[22,11,5][p.tier],0.3,[0.75,0.55,0.4][p.tier]);p.ent.f=new Flow(NEWC,[22,11,5][p.ent.tier],0.3,[0.7,0.5,0.38][p.ent.tier]);});
 const upFlow=new Flow(ORANGE,24,0.25,0.8);upFlow.setCurve(arc(new V3(UNIT.x,BH+0.5,UNIT.z+4),new V3(HX+9,5.6,CZC-2),16));
-function placeApps(){PROV.forEach((p,j)=>{if(j>=N)return;const ap=appPos(j,N);p.target=ap;
+function placeApps(){if(typeof placeCtx==='function')setTimeout(placeCtx,0);PROV.forEach((p,j)=>{if(j>=N)return;const ap=appPos(j,N);p.target=ap;
   const rp=rackPos(j);p.fToday.setCurve(arc(new V3(rp.x,BH+0.6,rp.z),ap.clone().add(new V3(0,1.4,0)),10));
   p.fVM.setCurve(arc(TPORT[p.tier],ap.clone().add(new V3(0,1.4,0)),6));const ep=entPos(j,N);p.ent.target=ep;p.ent.f.setCurve(arc(TPORT[p.ent.tier],ep.clone().add(new V3(0,1.3,0)),9));});}
 placeApps();
+
+/* ---------- Context: existing and surveyed sources whose data CoFiber adds to every stream tier at the campus ---------- */
+const ctxG=new THREE.Group();scene.add(ctxG);const ctxMats=[];
+function cxm(m){m.transparent=true;ctxMats.push({m,op:m.opacity==null?1:m.opacity});return m;}
+const CTXPORT=new V3(HX+13,6.4,CZC+0.5);
+{const g=new THREE.Group();g.position.set(CTXPORT.x,5.4,CTXPORT.z);ctxG.add(g);cyl(g,0.9,0.9,1.2,cxm(mat(0x1C2A3A,CYAN,0.5)),0,0.6,0);cyl(g,0.95,0.95,0.12,cxm(basic(CYAN)),0,1.25,0);}
+const SRC=[];
+function camPole(x,z,aim){const g=new THREE.Group();g.position.set(x,0,z);ctxG.add(g);cyl(g,0.12,0.15,6,cxm(M.steel.clone()),0,3,0);
+  const arm=new THREE.Group();arm.position.y=6;arm.rotation.y=aim;g.add(arm);box(arm,0.1,0.1,1.2,cxm(M.steel.clone()),0,0,0.5);
+  box(arm,0.45,0.4,0.8,cxm(mat(0xE6E9EF)),0,-0.2,1.1);box(arm,0.3,0.25,0.05,cxm(basic(CYAN)),0,-0.2,1.52);return new V3(x,6.3,z);}
+SRC.push({name:'Traffic camera',pos:camPole(111,32,-Math.PI/2),sub:'Highway'});
+SRC.push({name:'Traffic camera',pos:camPole(36,-5.5,Math.PI),sub:'Main Street'});
+/* weather station on the hazard hills */
+{const g=new THREE.Group();g.position.set(-118,0,-118);ctxG.add(g);cyl(g,0.06,0.06,4.4,cxm(M.steel.clone()),0,2.2,0);
+  [0,2.1,4.2].forEach(a=>cyl(g,0.05,0.05,0.5,cxm(M.steel.clone()),Math.cos(a)*0.3,4.5,Math.sin(a)*0.3,0,0,Math.PI/2));
+  box(g,0.6,0.5,0.35,cxm(mat(0xE6E9EF)),0,2.4,0.25);cyl(g,0.25,0.25,0.3,cxm(mat(0xE6E9EF)),0.5,3.6,0);
+  SRC.push({name:'Weather station',pos:new V3(-118,4.8,-118),sub:'Wind, rain, snow and temperature'});}
+/* lidar scanner at the level crossing */
+const LIDAR=new V3(4,0,-111);
+{const g=new THREE.Group();g.position.copy(LIDAR);ctxG.add(g);cyl(g,0.1,0.12,4,cxm(M.steel.clone()),0,2,0);cyl(g,0.35,0.35,0.5,cxm(mat(0x24314A,CYAN,0.6)),0,4.25,0);}
+const scan=pointsCloud(90,CYAN,0.45);ctxG.add(scan.pts);
+SRC.push({name:'Lidar',pos:new V3(LIDAR.x,4.6,LIDAR.z),sub:'3D scans of the crossing'});
+/* street-view survey vehicle on the hill road */
+const survey=makeCar(0xF2F2F2);survey.scale.setScalar(1.15);ctxG.add(survey);
+cyl(survey,0.04,0.04,1.1,cxm(M.steel.clone()),0,1.4,-0.2);part(survey,new THREE.SphereGeometry(0.2,14,10),cxm(mat(0x24314A,CYAN,0.5)),0,2.0,-0.2);
+const surveyS=t=>fract(t/40+0.6);const surveySrc={name:'Street-view survey vehicle',pos:new V3(),sub:'Imagery of the route',moving:true};SRC.push(surveySrc);
+/* satellite with its imaging swath */
+const sat=new THREE.Group();ctxG.add(sat);box(sat,1.4,1,1,cxm(mat(0xC9CFD8)),0,0,0);[-1,1].forEach(k=>box(sat,2.8,0.06,1.2,cxm(mat(0x2E4A7A,0x2E4A7A,0.3)),k*2.2,0,0));
+const swath=new THREE.Mesh(new THREE.ConeGeometry(16,1,4,1,true),cxm(new THREE.MeshBasicMaterial({color:CYAN,opacity:0.07,side:THREE.DoubleSide,depthWrite:false})));ctxG.add(swath);
+const satSrc={name:'Satellite imaging',pos:new V3(),sub:'Multispectral and SAR',moving:true};SRC.push(satSrc);
+/* utility network maps: surveyed records drawn over the ground as dashed lines */
+function gisLine(pts,color){const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(a=>new V3(a[0],0.25,a[1]))),cxm(new THREE.LineDashedMaterial({color,dashSize:1.4,gapSize:0.7})));l.computeLineDistances();ctxG.add(l);}
+gisLine([[-6,-3.4],[62,-3.4]],0xE8D04A);gisLine([[-6,-4.6],[62,-4.6]],0x4A8FE0);gisLine([[0,-4.6],[0,-40]],0x4A8FE0);gisLine([[40,-3.4],[40,-40]],0xE8D04A);
+gisLine([[20,86.5],[150,86.5]],0xE8D04A);gisLine([[60,-4.6],[60,90]],0x4A8FE0);
+SRC.push({name:'Utility network maps (GIS)',pos:new V3(22,1.2,-4),sub:'Surveyed records of buried assets'});
+SRC.forEach(sr=>{sr.L=addLabel(sr.pos.clone().add(new V3(0,1.4,0)),'<b>'+sr.name+'</b><span>'+sr.sub+'</span>','src',{});sr.flow=new Flow(CYAN,16,0.16,2.6);
+  if(!sr.moving)sr.flow.setCurve(arc(sr.pos,CTXPORT,Math.max(14,sr.pos.distanceTo(CTXPORT)*0.18)));});
+const ctxHead=addLabel(new V3(CTXPORT.x,10.2,CTXPORT.z),'<b>Context added at the campus</b><span>Joined to the DFOS data by position and time</span>','src',{near:160});
+/* a cyan layer on each tier output and a thin cyan thread in every tenant stream */
+const tierCtx=TIER_X.map((x,i)=>{const m=box(ctxG,1.6,0.3,0.9,cxm(basic(CYAN)),HX+x,5.4+0.5+(3-i)*0.6-0.15,CZC+3.8);return m;});
+PROV.forEach(p=>{p.fCtx=new Flow(CYAN,[9,6,4][p.tier],0.3,0.4);p.ent.fCtx=new Flow(CYAN,[9,6,4][p.ent.tier],0.3,0.38);});
+function placeCtx(){PROV.forEach((p,j)=>{if(j>=N)return;p.fCtx.setCurve(p.fVM.curve);p.ent.fCtx.setCurve(p.ent.f.curve);});}
+placeCtx();
+let ctxT=0,srcT=0;
 
 /* agreements: one paper per provider and phase today, one paper with CoFiber */
 const paperTex=(()=>{const c=document.createElement('canvas');c.width=64;c.height=84;const g=c.getContext('2d');g.fillStyle='#F4F1EA';g.fillRect(0,0,64,84);g.fillStyle='#9AA3B2';
@@ -1113,21 +1302,21 @@ function updateIntro(t,dt){if(camera.position.distanceTo(ICEN)>420)return;
 
 /* ---------- Modes ---------- */
 let modeTarget=0,modeT=0;
-const modeToday=document.getElementById('modeToday'),modeVM=document.getElementById('modeVM'),modeBadge=document.getElementById('modeBadge');
-function setMode(m){modeTarget=m;modeToday.setAttribute('aria-pressed',String(m===0));modeVM.setAttribute('aria-pressed',String(m===1));modeBadge.textContent=m?'With FiberVM':'Today';renderTable();}
-modeToday.addEventListener('click',()=>setMode(0));modeVM.addEventListener('click',()=>setMode(1));
+const modeBadge=document.getElementById('modeBadge');
+function setMode(m){modeTarget=m;modeBadge.textContent=m?'With FiberVM':'Today';renderTable();}
 
 /* ---------- Comparison panel ---------- */
 const cmp=document.getElementById('cmp'),provN=document.getElementById('provN'),provMinus=document.getElementById('provMinus'),provPlus=document.getElementById('provPlus');
 function renderTable(){const c0=modeTarget===0,a=c0?' class="cur"':'',b=!c0?' class="cur"':'',an=c0?' class="n cur"':' class="n"',bn=!c0?' class="n cur"':' class="n"';
   cmp.innerHTML='<thead><tr><th></th><th'+a+'>Today</th><th'+b+'>With FiberVM</th></tr></thead><tbody>'+
-  '<tr><th class="row" scope="row">Fiber strands</th><td'+an+'>'+N+'</td><td'+bn+'>1</td></tr>'+
-  '<tr><th class="row" scope="row">Racks in owner\'s room</th><td'+an+'>'+N+'</td><td'+bn+'>1 unit</td></tr>'+
-  '<tr><th class="row" scope="row">Interrogators</th><td'+an+'>'+N+'</td><td'+bn+'>1 modular</td></tr>'+
-  '<tr><th class="row" scope="row">Owner access agreements</th><td'+an+'>'+N+' × 3</td><td'+bn+'>1</td></tr>'+
-  '<tr><th class="row" scope="row">Organizations using data</th><td'+an+'>'+N+'</td><td'+bn+'>'+N+' + '+N+' new</td></tr>'+
-  '<tr><th class="row" scope="row">Hardware per provider</th><td'+a+'>Interrogator, servers, software</td><td'+b+'>None</td></tr>'+
-  '<tr><th class="row" scope="row">Add another provider</th><td'+a+'>New strand, rack and agreements</td><td'+b+'>A subscription</td></tr></tbody>';
+  '<tr><th class="row" scope="row">Fiber strands occupied</th><td'+an+'>'+N+'</td><td'+bn+'>1</td></tr>'+
+  '<tr><th class="row" scope="row">Racks in the owner\'s server room</th><td'+an+'>'+N+'</td><td'+bn+'>1 unit</td></tr>'+
+  '<tr><th class="row" scope="row">Interrogators installed</th><td'+an+'>'+N+'</td><td'+bn+'>1 modular</td></tr>'+
+  '<tr><th class="row" scope="row">Access arrangements with the owner</th><td'+an+'>'+N+' × 3</td><td'+bn+'>1</td></tr>'+
+  '<tr><th class="row" scope="row">Organizations able to use the data</th><td'+an+'>'+N+'</td><td'+bn+'>'+N+' + '+N+' new</td></tr>'+
+  '<tr><th class="row" scope="row">Hardware owned by each provider</th><td'+a+'>Interrogator, servers, software</td><td'+b+'>None</td></tr>'+
+  '<tr><th class="row" scope="row">Context with the data</th><td'+a+'>Each provider sources its own</td><td'+b+'>Added to every tier</td></tr>'+
+  '<tr><th class="row" scope="row">To add one more provider</th><td'+a+'>New strand, rack and agreements</td><td'+b+'>A subscription</td></tr></tbody>';
   provN.textContent=N;provMinus.disabled=N<=2;provPlus.disabled=N>=NMAX;}
 function setN(n){N=clamp(n,2,NMAX);placeApps();renderTable();}
 provMinus.addEventListener('click',()=>setN(N-1));provPlus.addEventListener('click',()=>setN(N+1));
@@ -1136,18 +1325,200 @@ provMinus.addEventListener('click',()=>setN(N-1));provPlus.addEventListener('cli
 const SEC=(id,name,desc,color,a,b,view)=>{let u0=nearestU(a[0],a[1]),u1=nearestU(b[0],b[1]);if(u0>u1){const q=u0;u0=u1;u1=q;}return {id,name,desc,color,u0,u1,view};};
 const SECTIONS=[
   SEC('B','Main Street bridge','Vehicles crossing and deck vibration.','#E77FE0',[-38,-1.5],[-12,-1.5],{pos:[-8,22,36],target:[-25,0,0]}),
-  SEC('U','Downtown utility corridor','Traffic and directional drilling near buried utilities.','#94D27F',[-12,-1.5],[52,-1.5],{pos:[100,62,-8],target:[14,0,0]}),
-  SEC('W','Suburban water main','Leak noise from a water main.','#6BB1F5',[57.5,6],[57.5,78],{pos:[88,26,72],target:[60,0,46]}),
-  SEC('P','Energy pipeline and power line','Excavation near the pipeline and a gas leak.','#F08A9B',[60,84.5],[97,80],{pos:[100,22,126],target:[80,1,90]}),
-  SEC('H','Highway','Traffic in both directions.','#5CC8C2',[98.5,78],[98.5,-75],{pos:[142,46,26],target:[100,0,-6]}),
+  SEC('U','Downtown utility corridor','Traffic, drilling near utilities and a water-main leak.','#94D27F',[-12,-1.5],[52,-1.5],{pos:[100,62,-8],target:[14,0,0]}),
+  SEC('P','Energy pipeline','Digging, an inspection pig and a gas leak.','#F08A9B',[60,84.5],[100,83],{pos:[100,22,126],target:[80,1,90]}),
+  SEC('L','Power line','Wind speed and conductor temperature.','#5CC8C2',[110,80],[118,-6.4],{pos:[150,48,118],target:[112,6,32]}),
+  SEC('T','Highway tunnel','Traffic and a vehicle stopping inside.','#F2C14E',[107,-13],[98.5,-72],{pos:[84,52,6],target:[106,2,-42]}),
   SEC('R','Rail corridor','Freight trains and a broken rail.','#A99BEA',[94,-93],[0,-98],{pos:[58,30,-60],target:[48,0,-100]}),
   SEC('D','River and dam','Spillway flow at the dam.','#4FC3F7',[-14,-110],[-52,-153],{pos:[22,42,-98],target:[-25,4,-152]}),
-  SEC('Z','Environmental hazards','Rockfall onto the hill road, wildfire near homes and animal crossing.','#E6E9EF',[-58,-158],[-163,-60],{pos:[-90,150,-38],target:[-160,0,-126]}),
+  SEC('Z','Environmental hazards','Avalanche, rockfall, wildfire and animal crossings.','#E6E9EF',[-58,-158],[-163,-60],{pos:[-70,155,10],target:[-152,4,-126]}),
   SEC('C','Data center','Route protection and fence climbing.','#7DE0F0',[-160,-45],[-118,-8.5],{pos:[-122,28,28],target:[-156,1,-8]})];
 /* fuller descriptions, shown while an application is visited */
-const SEC_LONG={"B": "Vehicles crossing the bridge and the vibration of the deck appear at the bridge position. A bridge operator can use them for traffic counts and for long-term trends of the structure's response.", "U": "Traffic on Main Street draws diagonal lines, and a directional drill near buried utilities appears as a steady mark. A utility owner can be warned before a drill or an excavator reaches a duct, a gas line or a cable.", "W": "A leaking water main produces a steady hiss at a fixed position. A water utility can locate the leak before it reaches the surface.", "P": "An excavator digging in the pipeline right-of-way and a gas leak. A pipeline operator can be alerted to third-party digging and to leaks.", "H": "Vehicles in both directions draw diagonal lines whose slope gives their speed. A traffic agency can obtain flow, speed and incidents without roadside sensors.", "R": "Freight trains, and a broken rail that responds as each wheel passes over it. A railway can track its trains and find rail defects between inspections.", "D": "Water flowing over the spillway produces broadband noise at the dam. A dam operator can follow the flow and the response of the structure.", "Z": "Rockfall onto the hill road, a wildfire next to homes, and animals crossing the road. Road and emergency agencies can receive early warning of these hazards.", "C": "A person climbing the perimeter fence of the data center. The operator can protect the fiber route and the site perimeter."};SECTIONS.forEach(S=>S.long=SEC_LONG[S.id]);
+const SEC_LONG={"B": "Crossing vehicles and deck vibration, for traffic counts and long-term structural trends.", "U": "Traffic, a drill near buried utilities and a leaking water main, each found before damage or surfacing.", "P": "Digging in the right-of-way, a gas leak, and the inspection pig tracked by the sound at each weld.", "L": "Here the fiber runs in the overhead ground wire. Gusts show wind speed along the line; a loaded span shows its temperature and sag.", "T": "Traffic speed inside the tunnel, where cameras and radio are limited, and a vehicle stopping is located at once.", "R": "Train positions, and a broken rail that responds to each passing wheel.", "D": "Spillway flow noise, for following the flow and the structure's response.", "Z": "Avalanche, rockfall, wildfire and animal crossings, for early warning and timely road closure.", "C": "Fence climbing at the data center, for site and route protection."};SECTIONS.forEach(S=>S.long=SEC_LONG[S.id]);
 const ALLSEC={id:'ALL',name:'Whole fiber loop',u0:0,u1:1};
 SECTIONS.concat([ALLSEC]).forEach(S=>S.lengthM=(S.u1-S.u0)*LLEN*KM_PER_UNIT*1000);
+
+/* The campus presentation plays each section automatically and waits between sections. */
+const CAMPIN={pos:[HX-6,4.5,CZC+24],target:[HX-6,4,CZC+5]};
+const BIZ=(function(){
+const SVC='#5FD3F3',PAY='#94D27F',OR='#BD5D29',BOX='#24324A',EDGE='#5A6E8E',MUT='#B8C3D4';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const T=(x,y,t,size,o)=>{o=o||{};return `<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${size}"${o.b?' font-weight="700"':''}${o.c?` style="fill:${o.c}"`:''}${o.cls?` class="${o.cls}"`:''}>${esc(t)}</text>`;};
+const box=(cx,cy,w,h,lines,fill,edge,subC)=>`<rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="14" fill="${fill||BOX}" stroke="${edge||EDGE}" stroke-width="2"/>`+
+  lines.map((l,k)=>T(cx,cy-h/2+l[2],l[0],l[1],{b:k===0,c:k?(subC||MUT):null})).join('');
+const arrow=(x1,y1,x2,y2,kind)=>{const c=kind==='p'?PAY:SVC;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="4"${kind==='p'?' stroke-dasharray="10 9" opacity=".45"':' opacity=".55"'} marker-end="url(#bzm${kind})"/>
+  <line class="${kind==='p'?'bz-fp':'bz-fs'}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="4"/>`;};
+/* section 1: three tiers, with what each side gains in a column on the right */
+const OY=100,CY=370,SY=610,SUBX=[450,800,1150];
+function gain(x,y,lines){const w=Math.max(...lines.map(l=>l.length))*11+36,h=lines.length*26+20;
+  return `<rect x="${x}" y="${y-h/2}" width="${w}" height="${h}" rx="10" fill="#E07A3E"/>`+lines.map((l,k)=>T(x+w/2,y-h/2+33+k*26,l,21,{b:1,c:'#1A1208'})).join('');}
+function tiers(){const t1=OY+60,b1=CY-75,t2=CY+75,b2=SY-48;
+  const lab=(x,y,a,l1,l2,c)=>T(x,y,l1,22,{a,cls:'bz-lab '+c})+T(x,y+28,l2,22,{a,cls:'bz-lab '+c});
+  return `<g transform="translate(-120 0)">
+  <g transform="translate(160 60)"><line x1="0" y1="0" x2="44" y2="0" stroke="${SVC}" stroke-width="4"/>${T(56,7,'Services and access',19,{a:'start'})}<line x1="0" y1="34" x2="44" y2="34" stroke="${PAY}" stroke-width="4" stroke-dasharray="10 9"/>${T(56,41,'Payments',19,{a:'start'})}</g>
+  ${box(800,OY,600,120,[['Telecom / fiber owner',32,48],['Customer and infrastructure partner',22,86]])}
+  ${box(800,CY,880,150,[['CoFiber · FiberVM',40,56],['Shared sensing data infrastructure',24,96],['Acquire · Standardize · Enrich · Distribute',22,130]],OR,'#E07A3E','#FBE3D3')}
+  ${SUBX.map((x,k)=>box(x,SY,300,96,[[['DFOS solution provider','AI developer','Research lab'][k],27,42],['Data subscriber',20,74]])).join('')}
+  <g class="bz-arrow" data-c="0" data-r="1">${arrow(1040,b1,1040,t1+4,'s')}${lab(1058,212,'start','Sensing','capabilities','bz-s')}</g>
+  <g class="bz-arrow" data-c="0" data-r="2">${arrow(690,t1,690,b1-4,'p')}${lab(706,196,'start','Infrastructure','payments','bz-p')}</g>
+  <g class="bz-arrow" data-c="0" data-r="3">${arrow(560,t1,560,b1-4,'s')}${lab(544,212,'end','Fiber','access','bz-s')}</g>
+  <g class="bz-arrow" data-c="0" data-r="4">${arrow(910,b1,910,t1+4,'p')}${lab(894,244,'end','Revenue','share','bz-p')}</g>
+  <g class="bz-arrow" data-c="0" data-r="5">${SUBX.map(x=>arrow(x+32,b2,x+32,t2+4,'p')).join('')}${lab(SUBX[2]+56,486,'start','Subscription','payments','bz-p')}</g>
+  <g class="bz-arrow" data-c="0" data-r="6">${SUBX.map(x=>arrow(x-32,t2,x-32,b2-4,'s')).join('')}${lab(SUBX[0]-56,486,'end','Enriched','data streams','bz-s')}</g></g>
+  <g data-c="0" data-r="7">${gain(1196,OY,['Protect and monetize fiber assets'])}</g>
+  <g data-c="0" data-r="8">${gain(1196,CY,['Acquire and distribute DFOS','live access and datasets'])}</g>
+  <g data-c="0" data-r="9">${gain(1196,SY,['Get access and innovate'])}</g>`;}
+/* section 2: the ecosystem around CoFiber, and the future marketplace */
+const EX=800,EY=335,ERX=420,ERY=228;
+const NODES=[['Fiber owners','Access & coverage',-90],['DFOS vendors','Sensing hardware',-18],['Context providers','Enrichment',54],['Research & AI','New innovations',126],['Solution providers','Applications',198]]
+  .map(([t,s,a])=>({t,s,x:EX+ERX*Math.cos(a*Math.PI/180),y:EY+ERY*Math.sin(a*Math.PI/180)}));
+function ring(){
+  const spokes=NODES.map(n=>{const dx=n.x-EX,dy=n.y-EY,L=Math.hypot(dx,dy);return `<line x1="${EX+dx/L*128}" y1="${EY+dy/L*128}" x2="${n.x-dx/L*60}" y2="${n.y-dy/L*52}" stroke="#E07A3E" stroke-width="4"/>`;}).join('');
+  return `<ellipse cx="${EX}" cy="${EY}" rx="${ERX}" ry="${ERY}" fill="none" stroke="${PAY}" stroke-width="3" opacity=".35"/><ellipse class="bz-ring" cx="${EX}" cy="${EY}" rx="${ERX}" ry="${ERY}" fill="none" stroke="${PAY}" stroke-width="3"/>
+  ${spokes}<circle cx="${EX}" cy="${EY}" r="128" fill="${OR}" stroke="#E07A3E" stroke-width="3"/>
+  <g data-c="1" data-r="3"><circle class="bz-pulse" cx="${EX}" cy="${EY}" r="146" fill="none" stroke="#E07A3E" stroke-width="5"/></g>
+  ${T(EX,EY-22,'CoFiber',42,{b:1})}${T(EX,EY+14,'FiberVM',26,{c:'#FBE3D3'})}${T(EX,EY+48,'Infrastructure layer',21,{c:'#FBE3D3'})}
+  ${NODES.map(n=>box(n.x,n.y,270,86,[[n.t,26,38],[n.s,19,68]])).join('')}
+  <g data-c="1" data-r="0"><rect x="330" y="618" width="940" height="74" rx="12" fill="#13202F" stroke="${PAY}" stroke-width="2.5" stroke-dasharray="9 7"/>${T(EX,650,'Future: DFOS marketplace',25,{b:1,c:PAY})}</g>
+  <g data-c="1" data-r="1">${T(EX,678,'Fiber access · Sensing hardware · Software · Data · Analytical tools · AI models · Services',19,{c:MUT})}</g>
+  <g data-c="1" data-r="2">${arrow(EX,616,EX,EY+132,'p')}</g>`;}
+/* The narration accompanies each reveal and sets its playback duration. */
+const CH=[{nav:'Business model',g:0,lines:[
+    'CoFiber sits between the fiber owner and the companies that use the data.',
+    'CoFiber provides sensing capabilities to the fiber owner.',
+    'The fiber owner makes infrastructure payments for the CoFiber equipment installed in its facility.',
+    'The fiber owner also grants CoFiber access to its fiber.',
+    'In return, CoFiber shares revenue with the fiber owner.',
+    'DFOS solution providers, AI developers and research labs pay for data and stream subscriptions.',
+    'CoFiber delivers enriched data streams to them.',
+    'Fiber owners: protect and monetize.',
+    'CoFiber: acquire and distribute DFOS live access and datasets.',
+    'DFOS solution providers, AI developers and research labs: get access and innovate.']},
+  {nav:'Ecosystem and marketplace',g:1,lines:[
+    'Our long-term vision is to build a specialized marketplace for the DFOS industry.',
+    'Fiber access, sensing hardware, software, data, analytical tools, AI models and related services could be discovered and traded through a shared ecosystem.',
+    'CoFiber would facilitate transactions between participants in the marketplace.',
+    'We are building the sensing infrastructure and data access layer that can make this ecosystem possible.']}];
+const logo=(document.querySelector('.logo')||{}).src||'';
+const root=document.createElement('dialog');root.id='bizOv';root.setAttribute('aria-labelledby','bizTitle');
+const mk=(id,c)=>`<marker id="bzm${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
+root.innerHTML=`<div class="bz-head"><img src="${logo}" alt="CoFiber"><span class="bz-t" id="bizTitle">Inside the CoFiber campus · Business dynamics</span>
+    <div class="bz-nav">${CH.map(c=>`<span>${c.nav}</span>`).join('')}</div><button type="button" class="bz-exit">Back to the story</button></div>
+  <div class="bz-stage"><div class="bz-figure" role="region" aria-label="Business diagram" tabindex="0">
+    <svg viewBox="0 0 1600 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="CoFiber's two-sided business model and the DFOS ecosystem and marketplace">
+    <defs>${mk('s',SVC)}${mk('p',PAY)}</defs><g class="bz-grp">${tiers()}</g><g class="bz-grp">${ring()}</g></svg></div>
+    <div class="bz-footer"><p class="bz-caption" aria-atomic="true"></p>
+    <div class="bz-ctl"><button type="button" class="bz-play" aria-label="Pause" autofocus>❚❚</button>
+      <span class="bz-n"><span class="bz-cnt"></span><i><b></b></i></span><button type="button" class="bz-next" aria-label="Continue to Ecosystem" hidden>Ecosystem</button></div></div></div>`;
+document.body.appendChild(root);
+const select = selector => root.querySelector(selector);
+const groups = root.querySelectorAll('.bz-grp');
+const reveals = root.querySelectorAll('[data-r]');
+const sectionNames = root.querySelectorAll('.bz-nav span');
+const figure = select('.bz-figure');
+const caption = select('.bz-caption');
+const status = select('.bz-cnt');
+const progress = select('.bz-n b');
+const playButton = select('.bz-play');
+const ecosystemButton = select('.bz-next');
+let section = 0, reveal = 0, elapsed = 0, duration = 0;
+let playing = true, waitingForEcosystem = false, frameId = 0, lastTime = 0;
+
+function schedulePlayback() {
+  cancelAnimationFrame(frameId);
+  if (root.open && playing && !waitingForEcosystem && !document.hidden) {
+    lastTime = performance.now();
+    frameId = requestAnimationFrame(tick);
+  }
+}
+
+function showReveal() {
+  const chapter = CH[section];
+  const line = chapter.lines[reveal];
+  groups.forEach((group, i) => group.classList.toggle('cur', i === chapter.g));
+  sectionNames.forEach((name, i) => {
+    if (i === section) name.setAttribute('aria-current', 'step');
+    else name.removeAttribute('aria-current');
+  });
+  reveals.forEach(element => {
+    const currentSection = Number(element.dataset.c) === section;
+    const index = Number(element.dataset.r);
+    element.classList.toggle('on', currentSection && index <= reveal);
+    element.classList.toggle('new', currentSection && index === reveal);
+  });
+  caption.textContent = line;
+  elapsed = 0;
+  duration = Math.min(9.5, Math.max(3.4, 1.3 + line.split(/\s+/).length * 0.37));
+  if (reveal === 0) duration += 0.6;
+  waitingForEcosystem = section === 0 && reveal === chapter.lines.length - 1;
+  status.textContent = waitingForEcosystem ? 'Business model complete' : 'Step ' + (reveal + 1) + ' of ' + chapter.lines.length;
+  progress.style.width = waitingForEcosystem ? '100%' : '0%';
+  const hadPlayFocus = document.activeElement === playButton;
+  playButton.hidden = waitingForEcosystem;
+  ecosystemButton.hidden = !waitingForEcosystem;
+  if (waitingForEcosystem && hadPlayFocus) ecosystemButton.focus({preventScroll:true});
+  schedulePlayback();
+}
+
+function tick(now) {
+  elapsed += (now - lastTime) / 1000;
+  lastTime = now;
+  if (elapsed < duration) {
+    progress.style.width = (100 * elapsed / duration) + '%';
+    frameId = requestAnimationFrame(tick);
+    return;
+  }
+  if (reveal + 1 === CH[section].lines.length) {
+    setStep(step + 1);
+    return;
+  }
+  reveal++;
+  showReveal();
+}
+
+function setPlaying(value) {
+  playing = value;
+  playButton.textContent = playing ? '❚❚' : '▶';
+  playButton.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  caption.setAttribute('aria-live', playing ? 'off' : 'polite');
+  schedulePlayback();
+}
+playButton.addEventListener('click', () => setPlaying(!playing));
+ecosystemButton.addEventListener('click', () => {
+  section = 1;
+  reveal = 0;
+  showReveal();
+  playButton.focus({preventScroll:true});
+});
+document.addEventListener('visibilitychange', schedulePlayback);
+root.addEventListener('keydown', e => {
+  e.stopPropagation();
+  if (e.key !== 'Tab') return;
+  const first = select('.bz-exit');
+  const last = waitingForEcosystem ? ecosystemButton : playButton;
+  if (e.shiftKey && e.target === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && e.target === last) { e.preventDefault(); first.focus(); }
+});
+
+function close() {
+  cancelAnimationFrame(frameId);
+  if (root.open) root.close();
+}
+select('.bz-exit').addEventListener('click', close);
+root.addEventListener('cancel', e => { e.preventDefault(); close(); });
+function open() {
+  section = 0;
+  reveal = 0;
+  setPlaying(true);
+  if (!root.open) root.showModal();
+  figure.scrollLeft = (figure.scrollWidth - figure.clientWidth) / 2;
+  showReveal();
+}
+return {open,close,isOpen:()=>root.open};
+})();
+function bizEnter(instant){
+  if(instant||reduceMotion){flyTo(CAMPIN,true);BIZ.open();return;}
+  flyTo(CAMPIN,false,2600);tenTimers.push(setTimeout(()=>{if(STEPS[step].biz2d)BIZ.open();},2700));}
 
 /* ---------- Guided story ---------- */
 const ROOM={pos:[BX+4,26,BZ+30],target:[BX+1,1,BZ]};
@@ -1155,49 +1526,56 @@ const LONG={pos:[-5,320,300],target:[-25,0,-40]};
 const INTROV={pos:[12,30,IZ+96],target:[-10,4,IZ]};
 const HWV={pos:[SHX-3.4,3.0,IZ+10],target:[SHX-1.2,1.1,IZ],close:true};
 const TENV={pos:[HX-12,36,140],target:[HX-24,6,66]};
+const CTXV={pos:[-75,235,265],target:[-95,0,-15]};
 const PROVV={pos:[HX-30,24,112],target:[HX-38,5,62]};
 const ENTV={pos:[HX-30,22,122],target:[HX-38,4,76]};
 function nearScreen(){const p=PROV[0].cur;return {pos:[p.x+7,p.y+5,p.z+22],target:[p.x,p.y,p.z]};}
 function screenView(){const p=PROV[0].cur;return {pos:[p.x,p.y+0.12,p.z+3.5],target:[p.x,p.y,p.z],close:true};}
 const STEPS=[
+  {title:'fiber network can do more than transmit data.',mode:0,sec:'ALL',noSide:true,comms:true,dur:3800,view:LONG,body:[
+    'Telecom operators already run fiber along streets, highways, railways, pipelines and power lines.',
+    'This 20 km example loop passes a bridge, downtown utilities, a pipeline, a power line, a highway tunnel, a railway, a dam, wooded hills and a data center.',
+    'Today it carries only communications: phone, internet and mobile traffic.']},
   {title:'How fiber sensing works',mode:0,sec:'ALL',noSide:true,view:INTROV,intro:true,body:[
-    'Distributed fiber optic sensing (DFOS) turns an ordinary optical fiber into a long chain of vibration sensors.',
-    'The interrogator is a compact rack-mounted unit: the CoFiber chassis is 4U, about 18 cm tall, and sits in a standard 19-inch rack in a small equipment shelter or a telecom room.',
-    'The interrogator at one end sends short laser pulses into the fiber, shown in orange. The glass scatters a small part of each pulse back toward the interrogator, shown in cyan.',
-    'The arrival time of the backscatter gives the position along the fiber. When the excavator digs, the backscatter from its position changes, shown in white, so the event is detected at its distance.',
-    'Each moment becomes one row of the waterfall view. The digging appears as a bright mark at a fixed position, and the passing vehicle draws a diagonal line, because its position changes with time.'],
+    'Distributed fiber optic sensing (DFOS) turns an ordinary fiber into thousands of vibration sensors.',
+    'An interrogator, a 4U rack unit, sends laser pulses into the fiber (orange); the glass scatters part of each pulse back (cyan).',
+    'The return time gives the position, so a disturbance such as digging is located along the fiber.',
+    'Each moment becomes one waterfall row: fixed events stay in place, and moving vehicles draw diagonal lines.'],
     extra:()=>'<button type="button" class="cta" data-hw>Show the interrogator up close</button>'},
-  {title:'An example of a fiber loop hosting many applications',mode:0,sec:'ALL',dfos:1,dur:3800,view:LONG,body:[
-    'The same principle works on fiber that a telecom operator already owns. This loop leaves the operator\'s central office and passes a bridge, downtown streets with buried utilities, a suburban water main, an energy pipeline and a power line, a highway, a railway, a dam, wooded hills with a road through them and a data center.',
-    'The cyan sparks mark the incidents detected along the loop, and the waterfall view shows the whole loop over time.']},
+  {title:'One loop, many applications',mode:0,sec:'ALL',dfos:1,dur:3800,view:LONG,body:[
+    'The same principle works on fiber the operator already owns, alongside its communications.',
+    'Cyan sparks mark detected incidents; the waterfall shows the whole loop over time.']},
   {title:'Applications along the loop',mode:0,apps:true,view:LONG,body:[
-    'Each part of the loop serves different applications: traffic and rail operations, pipeline and utility protection, bridge and dam monitoring, natural-hazard warning and site security.',
-    'Use Next to visit the applications in order, or select any application in the list to go to it directly.']},
-  {title:'Today: every provider brings its own equipment',mode:0,stages:[
-    {label:'inside the fiber owner\'s building',view:ROOM,body:[
-      'The loop starts and ends in the owner\'s building, typically a telecom operator\'s central office. Each cable contains many fibers, called strands.',
-      'At the patch panel, each solution provider leases its own strand and connects it to its own interrogator.']},
+    'Each part of the loop serves different applications, from tunnels and rail to pipelines, utilities, the power line, the dam and natural hazards.',
+    'Press Next to visit each one, or select it in the list.']},
+  {title:'Today: one stack per provider',mode:0,stages:[
+    {label:'in the fiber owner\'s building',view:ROOM,body:[
+      'Each solution provider leases its own strand and connects its own interrogator.']},
     {label:'the solution providers',view:PROVV,body:[
-      'Five solution providers deliver services along this loop today: rail safety, pipeline protection, damage prevention, traffic analytics and a university laboratory. Each one runs its own monitoring desk.',
-      'Each desk receives its data from the provider\'s own equipment in the fiber owner\'s building, shown by the colored streams.']},
-    {title:'The cost of duplication',view:ROOM,body:[
-      'Each provider adds hardware and three access agreements: test, trial and adoption.'],cmp:true}]},
+      'Five providers serve this loop today, each with its own equipment and monitoring desk.']},
+    {label:'the cost of duplication',view:ROOM,body:[
+      'Every provider adds a strand, a rack and separate agreements for test, trial and adoption, so new entrants face a high barrier.',
+      'Change the number of providers to compare.'],cmp:true}]},
   {title:'One CoFiber unit replaces the stacks',mode:1,ents:false,view:ROOM,body:[
-    'With FiberVM, the owner grants access once, to CoFiber. One modular CoFiber unit, a 4U chassis in a standard rack, replaces the providers\' equipment, and the floor space is freed.',
-    'The unit holds the interrogator modules the network requires, and FiberVM works with interrogators from different manufacturers.',
-    'The unit connects outward only, so nothing outside can reach into the owner\'s facility.']},
+    'The owner grants access once, to CoFiber. One modular 4U unit replaces the providers\' equipment.',
+    'It works with interrogators from different manufacturers and connects outward only.']},
   {title:'The same services, delivered as data',mode:1,ents:false,view:TENV,body:[
-    'The unit sends one acquisition, a single stream, from the owner\'s building to the CoFiber campus. There the FiberVM hub turns it into data products at three resolutions: full, reduced and summary.',
-    'Each provider becomes a tenant of FiberVM, receives the tier its application needs and continues to deliver the same service, without equipment in the owner\'s building.']},
-  {title:'New players can enter the market',mode:1,view:ENTV,body:[
-    'Once the infrastructure is shared, companies with expertise in analyzing and interpreting acoustic and vibration signals can offer competing and complementary applications.',
-    'These companies, such as machine-learning start-ups, signal-processing specialists and seismology groups, had no exposure to this market before, because access required an agreement with the fiber owner and an instrument in the owner\'s building.',
-    'Each new player subscribes to the data it needs, so every application gains new competitors. The new entrants are marked in green.']},
-  {title:'What a tenant sees',mode:1,tenant:true,view:TENV,body:[
-    'Each provider and each new entrant is a tenant of FiberVM, and each screen here stands for one tenant\'s monitoring desk.',
-    'The camera moves into the rail-safety tenant\'s screen, where the FiberVM tenant interface lists the streams the tenant holds and shows the waterfall view, the route map and a detailed analysis of any point on the cable.'],
+    'The unit sends one stream to the CoFiber campus, where FiberVM delivers it at three resolutions: full, reduced and summary.',
+    'Each provider becomes a tenant and receives the tier it needs, with no equipment on site.']},
+  {title:'Context enriches every stream tier',mode:1,ents:false,ctx:2,stages:[
+    {label:'where the context comes from',view:CTXV,body:[
+      'FiberVM adds context from existing and surveyed sources: traffic cameras, street-view imagery, lidar, weather stations, satellite imaging and utility maps.']},
+    {label:'added to every stream tier',view:{pos:[HX+26,17,CZC+42],target:[HX-12,4,CZC+4]},body:[
+      'The context is aligned with the fiber data by position and time, and every tier carries it.',
+      'CoFiber provides the data and context; detection and analytics remain with each tenant.']}]},
+  {title:'Inside the CoFiber campus',mode:1,ents:false,ctx:1,noSide:true,biz2d:true,view:CAMPIN,body:[
+    'The business model and the DFOS ecosystem it enables.'],
+    extra:()=>'<button type="button" class="cta" data-open-campus>Explore the campus presentation</button>'},
+  {title:'What a tenant sees',mode:1,ents:false,ctx:1,tenant:true,view:TENV,body:[
+    'Each provider is a FiberVM tenant. The camera moves into the rail-safety tenant\'s screen: its streams, waterfall, route map and point analysis.'],
     extra:()=>'<button type="button" class="cta" data-open-tenant>Explore the tenant demo</button><p>Ready to explore what shared sensing infrastructure could make possible for your work?</p><a class="access-link story-access" href="/#contact">Request early access ↗</a>'}
 ];
+const pathSteps={sensing:1,cofiber:4,tenant:9};
 let step=0,dfosT=0,tenTimers=[];
 const stEyebrow=document.getElementById('stEyebrow'),stTitle=document.getElementById('stTitle'),stBody=document.getElementById('stBody'),
   stPrev=document.getElementById('stPrev'),stNext=document.getElementById('stNext'),stDots=document.getElementById('stDots');
@@ -1224,11 +1602,11 @@ function renderStory(){const s=STEPS[step],n=partsOf(s),g=s.stages?s.stages[stPa
   let eb='Step '+(step+1)+' of '+STEPS.length;
   if(s.apps)eb+=stPart?' · application '+stPart+' of '+SECTIONS.length:' · overview';else if(s.stages)eb+=' · part '+(stPart+1)+' of '+n;
   stEyebrow.textContent=eb;stTitle.textContent=g&&g.title?g.title:s.title;
-  const path=step<3?'sensing':step<7?'cofiber':'tenant';
+  const path=step<pathSteps.cofiber?'sensing':step<pathSteps.tenant?'cofiber':'tenant';
   document.querySelectorAll('[data-path]').forEach(a=>{if(a.dataset.path===path)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
   const body=s.apps?[]:(g?g.body:s.body);
   stBody.innerHTML=(g&&g.label?'<p class="stage-h">'+g.label.charAt(0).toUpperCase()+g.label.slice(1)+'</p>':'')+body.map(p=>'<p>'+p+'</p>').join('')+(s.apps?appsList():'')+(g&&g.cmp?'<div id="cmpSlot"></div>':'')+(s.extra?s.extra():'');
-  const slot=document.getElementById('cmpSlot');if(slot)slot.appendChild(cmpBox);storyEl.scrollTop=0;
+  const slot=document.getElementById('cmpSlot');if(slot)slot.appendChild(cmpBox);stBody.scrollTop=0;
   stPrev.disabled=step===0&&stPart===0;
   let nx=step===STEPS.length-1&&stPart===n-1?'Restart':'Next';
   stNext.textContent=nx;}
@@ -1236,9 +1614,9 @@ function setStage(k,instant){const s=STEPS[step];stPart=clamp(k,0,partsOf(s)-1);
   if(s.apps){if(stPart===0){selectSection('ALL',false);flyTo(s.view,instant);}else{const S=SECTIONS[stPart-1];seen.add(S.id);selectSection(S.id,!instant);if(instant)flyTo(S.view,true);}}
   else if(s.stages){const g=s.stages[stPart];if(g.mode!=null)setMode(g.mode);flyTo(g.view,instant);}
   renderStory();}
-function setStep(i,instant,atEnd){step=clamp(i,0,STEPS.length-1);const s=STEPS[step];
+function setStep(i,instant,atEnd){step=clamp(i,0,STEPS.length-1);const s=STEPS[step];if(!s.biz2d)BIZ.close();
   stDots.querySelectorAll('button').forEach((b,k)=>{if(k===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
-  dfosT=s.dfos?1:0;pulseSpeed=s.dfos?1/14:1/7;pulseT0=simT;
+  dfosT=s.dfos?1:0;commsT=s.comms?1:0;pulseSpeed=s.dfos?1/14:1/7;pulseT0=simT;
   syncPanels();
   /* the applications step always opens the waterfall card, even if it was hidden earlier */
   mainEl.classList.toggle('wf-first',!!s.apps);if(s.apps&&!panels.side)setPanel('side',true);
@@ -1246,8 +1624,9 @@ function setStep(i,instant,atEnd){step=clamp(i,0,STEPS.length-1);const s=STEPS[s
   stPart=atEnd?partsOf(s)-1:0;
   if(s.apps||s.stages){setStage(stPart,instant);return;}
   renderStory();
+  if(s.biz2d){bizEnter(instant);return;}
   if(s.tenant)tenantSequence(instant);else if(s.intro)introSequence(instant);else flyTo(s.view,instant,s.dur);}
-function introSequence(instant){clearTen();flyTo(HWV,true);if(reduceMotion)return;tenTimers.push(setTimeout(()=>{if(STEPS[step].intro)flyTo(INTROV,false,4200);},4200));}
+function introSequence(instant){clearTen();const d=instant||reduceMotion?0:3400;flyTo(HWV,instant||reduceMotion,d);if(reduceMotion)return;tenTimers.push(setTimeout(()=>{if(STEPS[step].intro)flyTo(INTROV,false,4200);},d+4200));}
 let tw=null,lastView=null;
 function flyTo(v,instant,dur){lastView=v;const close=!!v.close;const fitK=!close&&camera.aspect<1.25?Math.min(1.8,1.25/camera.aspect):1;
   const tgt=new V3(...v.target),pos=tgt.clone().add(new V3(...v.pos).sub(tgt).multiplyScalar(fitK));
@@ -1263,7 +1642,7 @@ function tween(now){if(!tw)return;const k=Math.min(1,(now-tw.t0)/tw.d),e=0.5-0.5
   controls.target.copy(tg);camera.position.copy(tg).add(off);if(k>=1){camera.position.copy(tw.p1);controls.target.copy(tw.q1);tw=null;}}
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select,button,a,summary'))return;
   if(TEN.isOpen()||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight'){e.preventDefault();goNext();}else if(e.key==='ArrowLeft'){e.preventDefault();goPrev();}});
-stBody.addEventListener('click',e=>{const pb=e.target.closest('[data-part]');if(pb){const part=+pb.dataset.part;setStage(part);stBody.querySelector('[data-part="'+part+'"]').focus({preventScroll:true});return;}if(e.target.closest('[data-open-tenant]'))tenantSequence(false);if(e.target.closest('[data-hw]')){clearTen();flyTo(HWV,false,2000);}});
+stBody.addEventListener('click',e=>{const pb=e.target.closest('[data-part]');if(pb){const part=+pb.dataset.part;setStage(part);stBody.querySelector('[data-part="'+part+'"]').focus({preventScroll:true});return;}if(e.target.closest('[data-open-campus]')){clearTen();bizEnter(true);}if(e.target.closest('[data-open-tenant]'))tenantSequence(false);if(e.target.closest('[data-hw]')){clearTen();flyTo(HWV,false,2000);}});
 
 
 /* ---------- Panel views and the section waterfall ---------- */
@@ -1386,7 +1765,7 @@ function updateScene(t,dt){
   const shown=today>0.5?Math.min(pile.length,requests):0;
   pile.forEach((m,k)=>{const want=k<shown?1:(modeT>0.5&&k===0?1:0);m.material.opacity+=(want-m.material.opacity)*Math.min(1,dt*4);m.visible=m.material.opacity>0.02;});
   setLabel(pileLabel,'<b>Agreements</b><span>'+(modeT>0.5?'One, with CoFiber':requests+' handled so far')+'</span>');
-  setLabel(bldLabel,'<b>Fiber owner\'s central office</b><span>'+(modeT>0.5?'One strand used, by CoFiber':N+' strands leased to '+N+' providers')+'</span>');
+  setLabel(bldLabel,'<b>'+(commsOn>0.5?'Telecom operator\'s central office':'Fiber owner\'s central office')+'</b><span>'+(commsOn>0.5?'The loop carries phone, internet and mobile traffic':modeT>0.5?'One strand used, by CoFiber':N+' strands leased to '+N+' providers')+'</span>');
   /* racks, strands, footprints */
   for(let i=0;i<NMAX;i++){const p=PROV[i],present=i<N?1:0;p.on+=(present-p.on)*Math.min(1,dt*3);
     const stag=clamp(modeT*1.5-i*0.04,0,1),rk=p.on*(1-stag);
@@ -1395,14 +1774,14 @@ function updateScene(t,dt){
     if(p.spark.visible){p.spark.position.copy(p.strandCurve.getPoint(fract(t*0.5+i*0.13)));p.spark.material.opacity=rk;}
     p.rackLabel.show=rk>0.6;p.foot.material.opacity=p.on*sstep(0.3,1,stag)*0.9;
     /* services */
-    const vis=p.on>0.02;p.app.visible=p.pole.visible=vis;p.appLabel.show=vis&&p.on>0.6;
+    const vis=p.on>0.02&&commsOn<0.5;p.app.visible=p.pole.visible=vis;p.appLabel.show=vis&&p.on>0.6&&STEPS[step].ctx!==2&&!STEPS[step].comms;
     if(!vis){p.fToday.update(t,0);p.fVM.update(t,0);continue;}
     const tg=p.target||appPos(i,N);p.cur.lerp(tg,Math.min(1,dt*3));p.app.position.copy(p.cur);p.app.scale.setScalar(0.3+0.7*p.on);
     p.app.rotation.y=Math.atan2(camera.position.x-p.cur.x,camera.position.z-p.cur.z);
     p.pole.position.set(p.cur.x,(p.cur.y-1.25)/2,p.cur.z);p.pole.scale.y=p.cur.y-1.25;
     p.scrMat.map=(i===0&&STEPS[step].tenant)?monTex:(modeT>0.5?TIERS[p.tier].tex:TIERS[0].tex);
     p.fToday.update(t,today*p.on);p.fVM.update(t,sstep(0.5,1,modeT)*p.on);
-    setLabel(p.appLabel,'<b>'+p.name+'</b>'+(modeT>0.5?'<span class="ok">From FiberVM · '+TIERS[p.tier].name+'</span>':'<span class="wait">From its own rack</span>'));
+    setLabel(p.appLabel,'<b>'+p.name+'</b>'+(modeT>0.5?'<span class="ok">From FiberVM · '+TIERS[p.tier].name+(ctxT>0.5?' + context':'')+'</span>':'<span class="wait">From its own rack</span>'));
     p.appLabel.pos.copy(p.cur).add(new V3(0,1.9,0));}
   for(let i=0;i<NMAX;i++){const e=PROV[i].ent,want=(i<N&&modeT>0.8&&STEPS[step].ents!==false)?1:0;e.on+=(want-e.on)*Math.min(1,dt*(want?1.2-i*0.04:3));if(e.on<0.003)e.on=0;
     const vis=e.on>0.02;e.g.visible=e.pole.visible=e.badge.visible=vis;e.L.show=vis&&e.on>0.6;e.f.update(t,sstep(0.2,1,e.on));if(!vis)continue;
@@ -1418,7 +1797,18 @@ function updateScene(t,dt){
   hallGlow.material.opacity=0.12+0.35*vk;vmGroup.visible=vk>0.01;vmMats.forEach(o=>o.m.opacity=o.op*vk);
   vmGroup.children.forEach((g,i)=>{const s=g.userData.s;if(s){s.visible=vk>0.01;s.material.opacity=vk*(0.55+0.3*Math.sin(t*3+i));}});tierLbl.forEach(l=>l.show=vk>0.6);tierHead.show=vk>0.6;
   hubLight.intensity=1.2*vk;upFlow.update(t,vk);hubLabel.show=vk>0.6;
-  setLabel(hubLabel,'<b>CoFiber campus · FiberVM hub</b><span>'+(vk>0.5?'Receives one stream and serves data products at several resolutions':'CoFiber headquarters')+'</span>');hubLabel.show=true;
+  /* context: sources and their flows (level 2), context on tiers and tenant streams (level 1 and 2) */
+  {const cs=STEPS[step].ctx||0,kk=running?Math.min(1,dt*1.4):1;ctxT+=((cs>=1?1:0)*vk-ctxT)*kk;srcT+=((cs>=2?1:0)-srcT)*kk;
+    const ck=ctxT,sk=srcT;ctxG.visible=ck>0.01||sk>0.01;
+    ctxMats.forEach(o=>o.m.opacity=o.op*sk);tierCtx.forEach((m,i)=>{m.material.opacity=Math.max(sk,ck)*0.95;});
+    const ss=surveyS(t),sp=ROAD.getPointAt(ss),stg=ROAD.getTangentAt(ss);survey.position.set(sp.x-stg.z*1.2,0.05+hillBridgeY(ss),sp.z+stg.x*1.2);survey.lookAt(survey.position.x+stg.x,survey.position.y,survey.position.z+stg.z);surveySrc.pos.set(survey.position.x,2.4,survey.position.z);
+    const sa=t*0.05;sat.position.set(-70+30*Math.cos(sa),80,-70+20*Math.sin(sa));sat.rotation.y=sa;swath.position.set(sat.position.x,40,sat.position.z);swath.scale.set(1,80,1);satSrc.pos.copy(sat.position);
+    for(let i=0;i<90;i++){const a=t*1.5+i*0.07,r=2+(i%9)*1.4;scan.arr.set([LIDAR.x+Math.cos(a)*r,0.3+(i%3)*0.4,LIDAR.z+Math.sin(a)*r],i*3);}scan.g.attributes.position.needsUpdate=true;scan.m.opacity=sk;
+    SRC.forEach(sr=>{if(sr.moving&&sk>0.01)sr.flow.setCurve(arc(sr.pos,CTXPORT,Math.max(14,sr.pos.distanceTo(CTXPORT)*0.18)));sr.flow.update(t,sk);sr.flow.lm.opacity=0.65*sk;sr.L.show=sk>0.6;if(sr.moving)sr.L.pos.copy(sr.pos).add(new V3(0,1.6,0));});
+    ctxHead.show=sk>0.6;
+    PROV.forEach((p,i)=>{const on=i<N?p.on:0;p.fCtx.update(t,ck*sstep(0.5,1,modeT)*on);p.ent.fCtx.update(t,ck*sstep(0.2,1,p.ent.on));});
+    tierLbl.forEach((l,i)=>setLabel(l,['Full resolution','Reduced','Summary'][i]+(ck>0.5?' + context':'')));}
+  setLabel(hubLabel,'<b>CoFiber campus · FiberVM hub</b><span>'+(vk>0.5?(srcT>0.5?'Adds context from existing and surveyed sources to every tier':'Receives one stream and serves data products at several resolutions'):'CoFiber headquarters')+'</span>');hubLabel.show=!STEPS[step].comms;
   monAcc+=dt;if(monAcc>0.12&&STEPS[step].tenant){monAcc=0;drawMonitor();}
 }
 
@@ -1433,8 +1823,9 @@ function updateLabels(){if(!showLabels)return;const w=stage.clientWidth,h=stage.
     if(tmp.z>1||tmp.z<-1||Math.abs(tmp.x)>1.1||Math.abs(tmp.y)>1.1){L.el.style.visibility='hidden';continue;}
     L.el.style.visibility='';L.el.style.transform='translate('+((tmp.x+1)/2*w).toFixed(1)+'px,'+((1-tmp.y)/2*h).toFixed(1)+'px) translate(-50%,'+(L.anchor==='below'?'0':'-100%')+')';}}
 let simT=4,last=performance.now(),wfAcc=0;
-function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;requestAnimationFrame(frame);if(!document.body.classList.contains('demo-ready')||document.hidden||TEN.isOpen())return;
+function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;requestAnimationFrame(frame);if(!document.body.classList.contains('demo-ready')||document.hidden||TEN.isOpen()||BIZ.isOpen())return;
   if(running){simT+=dt;wfAcc+=dt;let g=0;while(wfAcc>=1/15&&g++<3){wfAcc-=1/15;wfRow(simT);secRow(simT);}if(g>=3)wfAcc=0;}
+  else if(!sideEl.hidden && secLast!==selSec){secRow(simT);}
   updateScene(simT,running?dt:0.0001);
   updateViewOffset();tween(now);controls.update();renderer.render(scene,camera);updateLabels();}
 renderTable();resize();setStep(0,true);modeT=modeTarget;drawMonitor();
@@ -1690,7 +2081,6 @@ const TEN=(function(){
 })();
 
 TEN.onClose(()=>{if(STEPS[step].tenant)flyTo(nearScreen());});
-const pathSteps={sensing:0,cofiber:3,tenant:7};
 function navigatePath(){
   const key=location.hash.slice(1);
   if(!Object.prototype.hasOwnProperty.call(pathSteps,key))return;

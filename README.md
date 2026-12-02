@@ -82,27 +82,29 @@ public/
 ### Interactive technology story
 
 The homepage navigation, hero, and technology preview link to `/how-it-works/`.
-The standalone page lives in `public/how-it-works/index.html`; Vite copies it
-into `dist/how-it-works/index.html` during the normal build. It needs no SPA
-route or hosting rewrite, so direct links work on GitHub Pages.
+The ten-step FiberVM journey follows a signal around a telecom fiber loop and
+compares dedicated provider stacks with a shared CoFiber unit. The final steps
+show how FiberVM adds context to three stream tiers, explain the campus business
+model, and open a rail-safety tenant dashboard with synthetic data.
 
-- Edit the story and scene in `public/how-it-works/index.html`.
-- Edit the website integration styles in `public/how-it-works/site.css`.
-- Edit the homepage teaser in `src/components/TechnologyPreview.tsx` and its
-  illustration in `public/how-it-works/preview.svg`.
-- Share chapter shortcuts with `#sensing`, `#cofiber`, or `#tenant`.
-- The demo uses synthetic data and read-only sample access fields; it does not
-  authenticate users or connect to a live sensing service.
-- Three.js r128 and its matching OrbitControls are served locally from `vendor/`
-  with their MIT license. Fonts use Google Fonts with system fallbacks.
-- The page preserves the site's current `noindex, nofollow` policy.
+The supplied reference is `fibervm-combined-journey-v3.html`. Maintain the
+website version in `public/how-it-works/index.html`. Vite copies this page and
+its assets to `dist/how-it-works/` for direct access on GitHub Pages. Site layout
+styles live in `public/how-it-works/site.css`, and the page loads Three.js and
+OrbitControls from the adjacent `vendor/` folder. It uses the site's
+`noindex, nofollow` policy.
 
-`CoFiber_tech_intro.html` is the supplied reference. The deployed, maintained
-version is `public/how-it-works/index.html`.
+The homepage teaser lives in `src/components/TechnologyPreview.tsx` and uses
+`public/how-it-works/preview.svg`. Existing links to specific chapters use
+`#sensing`, `#cofiber`, and `#tenant`.
 
-Before publishing changes, run `npm run build` and `npm run preview`; check
-the homepage links, all three chapter shortcuts, provider comparison controls,
-tenant demo entry/exit, and the mobile layout.
+To check a change, run `npm run build`, then `npm run preview`. Open the
+journey from the homepage and from each chapter shortcut. Advance through all
+ten steps, compare “Today” with “With FiberVM”, and follow the context sources
+to the three tiers. Check the campus presentation controls and the transition
+into and out of the tenant dashboard. Try the chapter controls on a phone-sized
+screen and follow the website and early-access links back to the homepage and
+contact section.
 
 - **Colors:** Edit `tailwind.config.js` — primary accent is `#C94F00` (dark orange)
 - **Copy:** All content lives directly in each component file
