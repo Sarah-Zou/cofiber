@@ -93,6 +93,8 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px
 .story{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:16px;width:min(430px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;display:flex;flex-direction:column;gap:10px}
 .side{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:16px;width:340px;max-height:calc(100% - 32px);overflow:auto;display:flex;flex-direction:column;gap:10px;padding:14px 16px}
 .story,.side{transition:transform .35s ease,opacity .35s ease,visibility .35s}
+/* the story and waterfall cards always use the dark palette, in light and dark mode */
+.story,.side{--panel:rgba(20,30,46,.93);--panel-solid:#141E2E;--fg:#F2EEE7;--muted:#9CA5B5;--line:#26334B;--chip:#1C2940;--accent:#E07A3E;--accent-ink:#141E2E;color-scheme:dark;color:var(--fg)}
 .story.off{transform:translateX(calc(-100% - 24px));opacity:0;visibility:hidden;pointer-events:none}
 .side.off{transform:translateX(calc(100% + 24px));opacity:0;visibility:hidden;pointer-events:none}
 .cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -169,6 +171,33 @@ table.ben th{font-weight:700;white-space:nowrap}
 .smeta{grid-column:2;color:var(--muted);font-size:12.5px}
 .cta{align-self:flex-start;font:700 15px/1 var(--font);padding:11px 16px;border-radius:7px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
 .bar #btnTenant{border-color:#E07A3E;color:#F2A36F}
+/* full-screen button in the bar, styled like the View controls summary beside it */
+.bar .fs-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 5px;border:0;background:none;color:#DED4C6;font:12px/1.45 var(--font);cursor:pointer}
+.bar .fs-btn:hover{color:#FFF}
+.bar .fs-btn:focus-visible{outline:2px solid #F0B07A;outline-offset:4px}
+.fs-btn svg,.navpad .fs-exit svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fs-btn svg{width:12px;height:12px}
+.navpad .fs-exit{display:block}
+.navpad .fs-exit svg{display:block;width:14px;height:14px;margin:auto}
+/* in full screen only the scene and its cards remain: the site header and the chapter bar step aside */
+:root.fs-on .site-header,:root.fs-on .bar{display:none}
+/* the scene then reaches the screen edges, so its overlays keep to the safe area */
+:root.fs-on{--fs-top:env(safe-area-inset-top,0px);--fs-x:0px;--fs-xh:0px}
+/* iPad keeps its status bar and Safari's exit button (top left, about 60 x 47) over a full-screen page */
+:root.fs-ipad.fs-native{--fs-top:max(24px,env(safe-area-inset-top,0px));--fs-x:56px;--fs-xh:80px}
+@media (min-width:821px){
+  :root.fs-on .hint{top:calc(12px + var(--fs-top) + var(--fs-x))}
+  :root.fs-on .modebadge{top:calc(34px + var(--fs-top) + var(--fs-x))}
+  :root.fs-on .side,:root.fs-on .tab-right{top:calc(16px + var(--fs-top))}
+  :root.fs-on .side{max-height:calc(100% - 32px - var(--fs-top))}
+  :root.fs-on .story{max-height:calc(100% - 32px - var(--fs-top) - var(--fs-x))}
+  :root.fs-on .demo-disclosure{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:820px){:root.fs-on .modebadge{top:calc(12px + var(--fs-top) + var(--fs-x))}}
+/* the tenant demo's dark action bar runs up under the status bar, whose text iPad draws in white */
+:root.fs-ipad.fs-native .tenant{padding-top:0}
+:root.fs-ipad.fs-native .tenant-actions{padding-top:calc(10px + var(--fs-top));padding-left:calc(16px + var(--fs-xh))}
+:root.fs-ipad.fs-native #bizOv .bz-head{padding-top:max(10px,var(--fs-top));padding-left:calc(max(2vw,16px) + var(--fs-xh))}
 /* Tenant interface replica: a fixed light look that matches the product page */
 .tenant.t-in{animation:tfade .9s ease}
 @keyframes tfade{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
@@ -277,6 +306,7 @@ table.ben th{font-weight:700;white-space:nowrap}
 #bizOv .bz-stage{display:flex;flex-direction:column;flex:1;min-height:14rem}
 #bizOv .bz-figure{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
 #bizOv .bz-figure svg{display:block;width:100%;height:100%}
+#bizOv .bz-figure .bz-tall{display:none}
 #bizOv .bz-footer{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding:12px max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-top:1px solid #22314A}
 #bizOv .bz-caption{margin:0;max-width:65ch;font-size:1rem;line-height:1.4}
 #bizOv svg text{font-family:"Calibri","Carlito",system-ui,sans-serif;fill:#F2F5FA}
@@ -294,6 +324,7 @@ table.ben th{font-weight:700;white-space:nowrap}
 @keyframes bzrun{to{stroke-dashoffset:-60}}
 #bizOv .bz-pulse{animation:bzpulse 1.8s ease-in-out infinite}
 @keyframes bzpulse{50%{opacity:.35}}
+@keyframes bzfade{from{opacity:0}}
 #bizOv .bz-ctl{display:flex;align-items:center;gap:6px;background:rgba(5,9,16,.9);border:1px solid #2E405E;border-radius:12px;padding:6px}
 #bizOv .bz-ctl button{border-radius:8px;min-width:44px;min-height:40px;padding:0 12px;background:#1A2638;color:#F2F5FA;font-size:15px}
 #bizOv .bz-n{font-size:14px;color:#B8C3D4;padding:0 8px;white-space:nowrap;position:relative;min-width:230px;text-align:center}
@@ -304,14 +335,17 @@ table.ben th{font-weight:700;white-space:nowrap}
   #bizOv .bz-head{gap:8px 12px}
   #bizOv .bz-t{flex:1;font-size:1rem}
   #bizOv .bz-nav{order:1;width:100%;margin:0}
-  #bizOv .bz-figure svg{width:max(100%,64rem);height:max(100%,30.4rem)}
+  /* phones: a portrait version of each section replaces the wide diagram and is sized to fit the screen */
+  #bizOv .bz-figure{display:flex;container-type:size}
+  #bizOv .bz-figure .bz-wide{display:none}
+  #bizOv .bz-figure .bz-tall.cur{display:block;flex:none;margin:auto;height:auto;width:100%;width:min(100cqw,max(calc(100cqh * var(--ar)),22.5rem));animation:bzfade .7s}
   #bizOv .bz-footer{flex-direction:column;align-items:stretch;gap:8px}
   #bizOv .bz-ctl{justify-content:center}
   #bizOv .bz-n{min-width:0;white-space:normal}
 }
 @media (prefers-reduced-motion:reduce){#bizOv,#bizOv [data-r],#bizOv .bz-grp{transition:none}#bizOv .bz-fs,#bizOv .bz-fp,#bizOv .bz-ring,#bizOv .bz-pulse{animation:none}}
 </style>
-<link rel="stylesheet" href="/how-it-works/site.css?v=6">
+<link rel="stylesheet" href="/how-it-works/site.css?v=7">
 
 </head>
 <body>
@@ -352,12 +386,13 @@ table.ben th{font-weight:700;white-space:nowrap}
         <button class="btn" id="btnLabels" type="button" aria-pressed="true">Hide labels</button>
         <button class="btn" id="btnView" type="button">Reset view</button>
       </div></details>
+      <button class="fs-btn" id="btnFull" type="button" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span>Full screen</span></button>
     </div>
   </div>
   <main class="main">
     <div class="stage" id="stage" aria-label="Interactive fiber sensing scene"><div class="labels" id="labels"></div>
       <div class="navpad" role="group" aria-label="Move the view">
-        <span></span><button type="button" data-nav="up" aria-label="Pan forward" title="Pan forward (W)">▲</button><button type="button" data-nav="in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+        <span><button type="button" class="fs-exit" id="btnFullExit" aria-label="Exit full screen" title="Exit full screen (Esc)" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4"/></svg></button></span><button type="button" data-nav="up" aria-label="Pan forward" title="Pan forward (W)">▲</button><button type="button" data-nav="in" aria-label="Zoom in" title="Zoom in (+)">+</button>
         <button type="button" data-nav="left" aria-label="Pan left" title="Pan left (A)">◀</button><button type="button" data-nav="home" aria-label="Reset view" title="Reset view">⌂</button><button type="button" data-nav="right" aria-label="Pan right" title="Pan right (D)">▶</button>
         <span></span><button type="button" data-nav="down" aria-label="Pan back" title="Pan back (S)">▼</button><button type="button" data-nav="out" aria-label="Zoom out" title="Zoom out (−)">−</button>
       </div><div class="demo-disclosure">Illustrative scene · synthetic data</div></div>
@@ -1348,7 +1383,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const T=(x,y,t,size,o)=>{o=o||{};return `<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${size}"${o.b?' font-weight="700"':''}${o.c?` style="fill:${o.c}"`:''}${o.cls?` class="${o.cls}"`:''}>${esc(t)}</text>`;};
 const box=(cx,cy,w,h,lines,fill,edge,subC)=>`<rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="14" fill="${fill||BOX}" stroke="${edge||EDGE}" stroke-width="2"/>`+
   lines.map((l,k)=>T(cx,cy-h/2+l[2],l[0],l[1],{b:k===0,c:k?(subC||MUT):null})).join('');
-const arrow=(x1,y1,x2,y2,kind)=>{const c=kind==='p'?PAY:SVC;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="4"${kind==='p'?' stroke-dasharray="10 9" opacity=".45"':' opacity=".55"'} marker-end="url(#bzm${kind})"/>
+const arrow=(x1,y1,x2,y2,kind,mid='bzm')=>{const c=kind==='p'?PAY:SVC;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="4"${kind==='p'?' stroke-dasharray="10 9" opacity=".45"':' opacity=".55"'} marker-end="url(#${mid}${kind})"/>
   <line class="${kind==='p'?'bz-fp':'bz-fs'}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="4"/>`;};
 /* section 1: three tiers, with what each side gains in a column on the right */
 const OY=100,CY=370,SY=610,SUBX=[450,800,1150];
@@ -1384,6 +1419,39 @@ function ring(){
   <g data-c="1" data-r="1"><rect x="330" y="618" width="940" height="74" rx="12" fill="#13202F" stroke="${PAY}" stroke-width="2.5" stroke-dasharray="9 7"/>${T(EX,650,'Future: DFOS marketplace',25,{b:1,c:PAY})}</g>
   <g data-c="1" data-r="1">${T(EX,678,'Fiber access · Sensing hardware · Software · Data · Analytical tools · AI models · Services',19,{c:MUT})}</g>
   <g data-c="1" data-r="1">${arrow(EX,616,EX,EY+132,'p')}</g>`;}
+/* Phone layouts (820px wide and below): the same two sections, arranged for a narrow, tall screen. */
+const TALL=[{w:720,h:1000},{w:720,h:780}];
+const tLab=(x,y,a,l1,l2,c,s)=>T(x,y,l1,s,{a,cls:'bz-lab '+c})+T(x,y+s+6,l2,s,{a,cls:'bz-lab '+c});
+function tiersTall(){const m='bzmT0',ob=176,ct=336,cb=486,st=618,SX=[143,360,577];
+  const sub=(cx,title)=>`<rect x="${cx-102}" y="${st}" width="204" height="116" rx="14" fill="${BOX}" stroke="${EDGE}" stroke-width="2"/>`+
+    title.map((t,k)=>T(cx,st+(title.length>1?30:44)+k*28,t,23,{b:1})).join('')+T(cx,st+94,'Data subscriber',19,{c:MUT});
+  const gainRow=(y,who,what)=>`<rect x="40" y="${y}" width="640" height="68" rx="10" fill="#E07A3E"/>`+T(62,y+27,who,17,{a:'start',c:'#5B2A0E'})+T(62,y+54,what,20,{a:'start',b:1,c:'#1A1208'});
+  return `<g transform="translate(40 30)"><line x1="0" y1="0" x2="44" y2="0" stroke="${SVC}" stroke-width="4"/>${T(56,7,'Services and access',20,{a:'start'})}<line x1="330" y1="0" x2="374" y2="0" stroke="${PAY}" stroke-width="4" stroke-dasharray="10 9"/>${T(386,7,'Payments',20,{a:'start'})}</g>
+  ${box(360,123,640,106,[['Telecom / fiber owner',30,44],['Customer and infrastructure partner',21,80]])}
+  ${box(360,411,640,150,[['CoFiber · FiberVM',36,52],['Shared sensing data infrastructure',22,92],['Acquire · Standardize · Enrich · Distribute',20,126]],OR,'#E07A3E','#FBE3D3')}
+  ${sub(SX[0],['DFOS solution','provider'])}${sub(SX[1],['AI developer'])}${sub(SX[2],['Research lab'])}
+  <g class="bz-arrow" data-c="0" data-r="0">${arrow(550,ct,550,ob+4,'s',m)}${tLab(534,282,'end','Sensing','capabilities','bz-s',22)}</g>
+  <g class="bz-arrow" data-c="0" data-r="0">${arrow(160,ob,160,ct-4,'p',m)}${tLab(176,222,'start','Infrastructure','payments','bz-p',22)}</g>
+  <g class="bz-arrow" data-c="0" data-r="0">${arrow(110,ob,110,ct-4,'s',m)}${tLab(94,222,'end','Fiber','access','bz-s',22)}</g>
+  <g class="bz-arrow" data-c="0" data-r="0">${arrow(600,ct,600,ob+4,'p',m)}${tLab(616,282,'start','Revenue','share','bz-p',22)}</g>
+  <g class="bz-arrow" data-c="0" data-r="1">${SX.map(x=>arrow(x+24,st,x+24,cb+4,'p',m)).join('')}${tLab(468,544,'middle','Subscription','payments','bz-p',21)}</g>
+  <g class="bz-arrow" data-c="0" data-r="1">${SX.map(x=>arrow(x-24,cb,x-24,st-4,'s',m)).join('')}${tLab(252,544,'middle','Enriched','data streams','bz-s',21)}</g>
+  <g data-c="0" data-r="0">${gainRow(764,'Telecom / fiber owner','Protect and monetize fiber assets')}</g>
+  <g data-c="0" data-r="1">${gainRow(844,'CoFiber · FiberVM','Acquire and distribute DFOS live access and datasets')}</g>
+  <g data-c="0" data-r="1">${gainRow(924,'Data subscribers','Get access and innovate')}</g>`;}
+function ringTall(){const m='bzmT1',X=360,Y=330,RX=240,RY=280,R=120,BW=224,BH=80;
+  /* the same five participants, placed on a taller ring */
+  const nodes=NODES.map(n=>{const a=Math.atan2((n.y-EY)/ERY,(n.x-EX)/ERX);return {t:n.t,s:n.s,x:X+RX*Math.cos(a),y:Y+RY*Math.sin(a)};});
+  const spokes=nodes.map(n=>{const dx=n.x-X,dy=n.y-Y,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,te=Math.min(BW/2/Math.max(Math.abs(ux),1e-6),BH/2/Math.max(Math.abs(uy),1e-6));
+    return `<line x1="${X+ux*R}" y1="${Y+uy*R}" x2="${n.x-ux*te}" y2="${n.y-uy*te}" stroke="#E07A3E" stroke-width="4"/>`;}).join('');
+  return `<ellipse cx="${X}" cy="${Y}" rx="${RX}" ry="${RY}" fill="none" stroke="${PAY}" stroke-width="3" opacity=".35"/><ellipse class="bz-ring" cx="${X}" cy="${Y}" rx="${RX}" ry="${RY}" fill="none" stroke="${PAY}" stroke-width="3"/>
+  ${spokes}<circle cx="${X}" cy="${Y}" r="${R}" fill="${OR}" stroke="#E07A3E" stroke-width="3"/>
+  <g data-c="1" data-r="0"><circle class="bz-pulse" cx="${X}" cy="${Y}" r="${R+16}" fill="none" stroke="#E07A3E" stroke-width="5"/></g>
+  ${T(X,Y-18,'CoFiber',38,{b:1})}${T(X,Y+16,'FiberVM',24,{c:'#FBE3D3'})}${T(X,Y+48,'Infrastructure layer',19,{c:'#FBE3D3'})}
+  ${nodes.map(n=>box(n.x,n.y,BW,BH,[[n.t,22,33],[n.s,18,62]])).join('')}
+  <g data-c="1" data-r="1"><rect x="40" y="640" width="640" height="124" rx="12" fill="#13202F" stroke="${PAY}" stroke-width="2.5" stroke-dasharray="9 7"/>${T(X,680,'Future: DFOS marketplace',24,{b:1,c:PAY})}</g>
+  <g data-c="1" data-r="1">${T(X,716,'Fiber access · Sensing hardware · Software · Data',18,{c:MUT})}${T(X,744,'Analytical tools · AI models · Services',18,{c:MUT})}</g>
+  <g data-c="1" data-r="1">${arrow(X,638,X,Y+R+4,'p',m)}</g>`;}
 /* The narration accompanies each reveal and sets its playback duration. */
 const CH=[{nav:'Business model',g:0,next:'Ecosystem',nextLabel:'Continue to Ecosystem',lines:[
     'Fiber owners pay for CoFiber sensing equipment to monitor their networks. They also give CoFiber access to their fiber and share in the revenue.',
@@ -1394,11 +1462,14 @@ const CH=[{nav:'Business model',g:0,next:'Ecosystem',nextLabel:'Continue to Ecos
 const logo=(document.querySelector('.logo')||{}).src||'';
 const root=document.createElement('dialog');root.id='bizOv';root.setAttribute('aria-labelledby','bizTitle');
 const mk=(id,c)=>`<marker id="bzm${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
+/* one portrait diagram per section, each with its own arrowheads */
+const tallSvg=(g,label,draw)=>`<svg class="bz-tall bz-grp" data-g="${g}" viewBox="0 0 ${TALL[g].w} ${TALL[g].h}" style="--ar:${(TALL[g].w/TALL[g].h).toFixed(4)};aspect-ratio:${TALL[g].w}/${TALL[g].h}" role="img" aria-label="${label}"><defs>${mk('T'+g+'s',SVC)}${mk('T'+g+'p',PAY)}</defs>${draw()}</svg>`;
 root.innerHTML=`<div class="bz-head"><img src="${logo}" alt="CoFiber"><span class="bz-t" id="bizTitle">Inside the CoFiber campus · Business dynamics</span>
     <nav class="bz-nav" aria-label="Business dynamics chapters">${CH.map(c=>`<button type="button">${c.nav}</button>`).join('')}</nav><button type="button" class="bz-exit">Back to the story</button></div>
   <div class="bz-stage"><div class="bz-figure" role="region" aria-label="Business diagram" tabindex="0">
-    <svg viewBox="0 0 1600 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="CoFiber's two-sided business model and the DFOS ecosystem and marketplace">
-    <defs>${mk('s',SVC)}${mk('p',PAY)}</defs><g class="bz-grp">${tiers()}</g><g class="bz-grp">${ring()}</g></svg></div>
+    <svg class="bz-wide" viewBox="0 0 1600 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="CoFiber's two-sided business model and the DFOS ecosystem and marketplace">
+    <defs>${mk('s',SVC)}${mk('p',PAY)}</defs><g class="bz-grp" data-g="0">${tiers()}</g><g class="bz-grp" data-g="1">${ring()}</g></svg>
+    ${tallSvg(0,"CoFiber's two-sided business model",tiersTall)}${tallSvg(1,'The DFOS ecosystem and future marketplace',ringTall)}</div>
     <div class="bz-footer"><p class="bz-caption" aria-atomic="true"></p>
     <div class="bz-ctl"><button type="button" class="bz-play" aria-label="Pause" autofocus>❚❚</button>
       <span class="bz-n"><span class="bz-cnt"></span><i><b></b></i></span><button type="button" class="bz-next" aria-label="Continue to Ecosystem" hidden>Ecosystem</button></div></div></div>`;
@@ -1424,10 +1495,22 @@ function schedulePlayback() {
   }
 }
 
+/* On short phone screens the portrait diagram scrolls; keep the newest reveal in view. */
+function keepInView() {
+  if (figure.scrollHeight <= figure.clientHeight + 1) return;
+  const element = select('.bz-tall.cur .new');
+  if (!element) { figure.scrollTop = 0; return; }
+  const area = figure.getBoundingClientRect(), rect = element.getBoundingClientRect();
+  let dy = 0;
+  if (rect.bottom > area.bottom - 12) dy = rect.bottom - area.bottom + 12;
+  if (rect.top - dy < area.top + 12) dy = rect.top - area.top - 12;
+  if (dy) figure.scrollBy({top: dy, behavior: reduceMotion ? 'auto' : 'smooth'});
+}
+
 function showReveal() {
   const chapter = CH[section];
   const line = chapter.lines[reveal];
-  groups.forEach((group, i) => group.classList.toggle('cur', i === chapter.g));
+  groups.forEach(group => group.classList.toggle('cur', Number(group.dataset.g) === chapter.g));
   chapterButtons.forEach((button, i) => {
     if (i === section) button.setAttribute('aria-current', 'step');
     else button.removeAttribute('aria-current');
@@ -1452,6 +1535,7 @@ function showReveal() {
   nextButton.setAttribute('aria-label', chapter.nextLabel);
   nextButton.hidden = !waitingAtEnd;
   if (waitingAtEnd && hadPlayFocus) nextButton.focus({preventScroll:true});
+  keepInView();
   schedulePlayback();
 }
 
@@ -1519,6 +1603,7 @@ function open() {
   setPlaying(true);
   if (!root.open) root.showModal();
   figure.scrollLeft = (figure.scrollWidth - figure.clientWidth) / 2;
+  figure.scrollTop = 0;
   showReveal();
 }
 return {open,close,isOpen:()=>root.open};
@@ -1539,7 +1624,7 @@ const ENTV={pos:[HX-30,22,122],target:[HX-38,4,76]};
 function nearScreen(){const p=PROV[0].cur;return {pos:[p.x+7,p.y+5,p.z+22],target:[p.x,p.y,p.z]};}
 function screenView(){const p=PROV[0].cur;return {pos:[p.x,p.y+0.12,p.z+3.5],target:[p.x,p.y,p.z],close:true};}
 const STEPS=[
-  {title:'fiber network can do more than transmit data.',mode:0,sec:'ALL',noSide:true,comms:true,dur:3800,view:LONG,body:[
+  {title:'Your fiber network can do more than transmit data',mode:0,sec:'ALL',noSide:true,comms:true,dur:3800,view:LONG,body:[
     'Telecom operators already run fiber along streets, highways, railways, pipelines and power lines.',
     'This 20 km example loop passes a bridge, downtown utilities, a pipeline, a power line, a highway tunnel, a railway, a dam, wooded hills and a data center.',
     'Today it carries only communications: phone, internet and mobile traffic.']},
@@ -1629,8 +1714,8 @@ function setStep(i,instant,atEnd){step=clamp(i,0,STEPS.length-1);const s=STEPS[s
   stDots.querySelectorAll('button').forEach((b,k)=>{if(k===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
   dfosT=s.dfos?1:0;commsT=s.comms?1:0;pulseSpeed=s.dfos?1/14:1/7;pulseT0=simT;
   syncPanels();
-  /* the applications step always opens the waterfall card, even if it was hidden earlier */
-  mainEl.classList.toggle('wf-first',!!s.apps);if(s.apps&&!panels.side)setPanel('side',true);
+  /* a waterfall card the reader hid stays hidden on later steps and applications until they show it again */
+  mainEl.classList.toggle('wf-first',!!s.apps);
   setMode(s.mode);clearTen();selectSection(s.sec||'ALL',false);
   stPart=atEnd?partsOf(s)-1:0;
   if(s.apps||s.stages){setStage(stPart,instant);return;}
@@ -1664,7 +1749,7 @@ function secRow(t){const S=secOf(selSec);
   wfx2.drawImage(wfC,0,0,SW,SH-1,0,1,SW,SH-1);const img=wfx2.createImageData(SW,1),d=img.data,span=S.u1-S.u0;
   for(let c=0;c<SW;c++){let v=0;for(let k=0;k<3;k++)v=Math.max(v,signalU(S.u0+span*(c+(k+.5)/3)/SW,t));v=Math.min(1,0.07+0.12*Math.random()+v);const li=(v*255|0)*3;d[c*4]=LUT[li];d[c*4+1]=LUT[li+1];d[c*4+2]=LUT[li+2];d[c*4+3]=255;}
   wfx2.putImageData(img,0,0);}
-function selectSection(id,fly){if(fly&&!panels.side)setPanel('side',true);if(fly&&window.innerWidth<=820)document.getElementById('stage').scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});selSec=id;stBody.querySelectorAll('[data-sec-x]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sec===id)));if(fly&&id!=='ALL')flyTo(secOf(id).view);}
+function selectSection(id,fly){if(fly&&window.innerWidth<=820)document.getElementById('stage').scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});selSec=id;stBody.querySelectorAll('[data-sec-x]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sec===id)));if(fly&&id!=='ALL')flyTo(secOf(id).view);}
 
 /* ---------- The tenant's monitor in the office tower ---------- */
 let monAcc=0;
@@ -2097,7 +2182,7 @@ function navigatePath(){
   if(!Object.prototype.hasOwnProperty.call(pathSteps,key))return;
   if(TEN.isOpen())TEN.close();
   document.getElementById('viewOptions').open=false;
-  panels.story=true;panels.side=true;setStep(pathSteps[key],true);syncPanels();
+  panels.story=true;setStep(pathSteps[key],true);syncPanels();
   if(!TEN.isOpen())stTitle.focus({preventScroll:true});
 }
 window.addEventListener('hashchange',navigatePath);
@@ -2115,6 +2200,32 @@ document.querySelectorAll('[data-path]').forEach(a=>a.addEventListener('click',e
 const viewOptions=document.getElementById('viewOptions');
 document.addEventListener('click',e=>{if(!viewOptions.contains(e.target))viewOptions.open=false;});
 viewOptions.addEventListener('keydown',e=>{if(e.key==='Escape'){viewOptions.open=false;viewOptions.querySelector('summary').focus();}});
+/* full screen: the browser's own where it allows it; elsewhere, or if it refuses, the page fills its window */
+const btnFull=document.getElementById('btnFull'),btnFullExit=document.getElementById('btnFullExit'),fsRoot=document.documentElement;
+const fsActive=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+const fsAllowed=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+/* iPadOS reports a Mac browser that has touch; Safari there draws its status bar and an exit button over the page */
+if(navigator.maxTouchPoints>1&&/Macintosh|iPad/.test(navigator.userAgent))fsRoot.classList.add('fs-ipad');
+let pageFull=false,fsWait=0;
+function syncFull(){const native=fsActive(),on=native||pageFull,had=document.activeElement;
+  fsRoot.classList.toggle('fs-on',on);fsRoot.classList.toggle('fs-native',native);btnFullExit.hidden=!on;
+  /* keep keyboard focus on a control that is still visible */
+  if(on&&had===btnFull)btnFullExit.focus({preventScroll:true});else if(!on&&had===btnFullExit)btnFull.focus({preventScroll:true});}
+function fullInPage(){clearTimeout(fsWait);if(!fsActive()){pageFull=true;syncFull();}}
+function enterFull(){
+  if(!fsAllowed){fullInPage();return;}
+  try{const r=(fsRoot.requestFullscreen||fsRoot.webkitRequestFullscreen).call(fsRoot);if(r&&r.catch)r.catch(fullInPage);}catch(e){fullInPage();return;}
+  /* some browsers accept the request and never switch; fill the window instead after a moment */
+  clearTimeout(fsWait);fsWait=setTimeout(fullInPage,1500);}
+function exitFull(){clearTimeout(fsWait);pageFull=false;
+  if(fsActive()){try{const r=(document.exitFullscreen||document.webkitExitFullscreen).call(document);if(r&&r.catch)r.catch(()=>{});}catch(e){}}
+  syncFull();}
+btnFull.addEventListener('click',enterFull);btnFullExit.addEventListener('click',exitFull);
+['fullscreenchange','webkitfullscreenchange'].forEach(t=>document.addEventListener(t,()=>{if(fsActive())clearTimeout(fsWait);else pageFull=false;syncFull();}));
+['fullscreenerror','webkitfullscreenerror'].forEach(t=>document.addEventListener(t,fullInPage));
+/* Esc leaves the in-page version too, unless the campus presentation or the tenant demo takes it */
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pageFull&&!e.defaultPrevented&&!BIZ.isOpen()&&!TEN.isOpen())exitFull();});
+btnFull.hidden=false;syncFull();
 navigatePath();
 } catch(error) {
   console.error('Interactive story initialization failed:', error);

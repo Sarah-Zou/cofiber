@@ -101,10 +101,12 @@ The homepage teaser lives in `src/components/TechnologyPreview.tsx` and uses
 To check a change, run `npm run build`, then `npm run preview`. Open the
 journey from the homepage and from each chapter shortcut. Advance through all
 ten steps, compare “Today” with “With FiberVM”, and follow the context sources
-to the three tiers. Check the campus presentation controls and the transition
-into and out of the tenant dashboard. Try the chapter controls on a phone-sized
-screen and follow the website and early-access links back to the homepage and
-contact section.
+to the three tiers. Check the campus presentation controls: each section stops
+on its last line, and the Ecosystem and Tenant demo buttons continue the story.
+Check the transition into and out of the tenant dashboard. On a phone-sized
+screen, try the chapter controls, check that the campus presentation switches to
+its portrait diagrams, and follow the website and early-access links back to the
+homepage and contact section.
 
 - **Colors:** Edit `tailwind.config.js` — primary accent is `#C94F00` (dark orange)
 - **Copy:** All content lives directly in each component file

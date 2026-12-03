@@ -60,7 +60,8 @@ a:focus-visible, summary:focus-visible, #stTitle:focus-visible {
 .dots button[aria-current="step"] { background: none; }
 .dots button[aria-current="step"]::after { border-color: var(--accent); background: var(--accent); }
 .storynav > .btn { min-height: 44px; }
-#stNext, #bizOv .bz-ctl .bz-next { width: 5rem; height: 44px; align-self: end; }
+#stNext { width: 5rem; height: 44px; align-self: end; }
+#bizOv .bz-ctl .bz-next { min-width: 5rem; height: 44px; align-self: end; padding: 0 12px; white-space: nowrap; }
 #bizOv .bz-footer { align-items: flex-end; padding: 12px var(--story-right) var(--story-bottom) var(--story-left); }
 #bizOv .bz-ctl { order: -1; flex: none; width: var(--story-width); padding: var(--story-padding); }
 #bizOv .bz-n { flex: 1; min-width: 0; white-space: normal; }
