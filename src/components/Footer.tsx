@@ -1,3 +1,4 @@
+/* © 2026 CoFiber Inc. All rights reserved. */
 export default function Footer() {
   return (
     <footer className="bg-paper">

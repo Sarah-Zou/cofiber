@@ -1,3 +1,4 @@
+<!-- © 2026 CoFiber Inc. All rights reserved. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="640" viewBox="0 0 1440 640" fill="none">
   <defs>
     <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="skewY(-12)"><path d="M48 0H0V48" stroke="#F5F1E8" stroke-opacity=".055"/></pattern>

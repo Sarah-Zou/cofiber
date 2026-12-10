@@ -1,3 +1,4 @@
+/* © 2026 CoFiber Inc. All rights reserved. */
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [

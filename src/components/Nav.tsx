@@ -1,3 +1,4 @@
+/* © 2026 CoFiber Inc. All rights reserved. */
 import { useState, useEffect } from "react";
 
 const links = [

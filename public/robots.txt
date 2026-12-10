@@ -1,3 +1,4 @@
+# © 2026 CoFiber Inc. All rights reserved.
 # CoFiber — robots.txt
 # Site is public by direct link. Search indexing is intentionally disabled at this stage.
 

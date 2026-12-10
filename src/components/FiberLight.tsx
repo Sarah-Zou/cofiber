@@ -1,3 +1,4 @@
+/* © 2026 CoFiber Inc. All rights reserved. */
 export default function FiberLight({ className = "" }: { className?: string }) {
   const strands = [
     "M -40 520 C 180 360, 120 200, 300 40",

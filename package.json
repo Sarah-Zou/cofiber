@@ -1,6 +1,7 @@
 {
   "name": "cofiber-site",
   "private": true,
+  "copyright": "© 2026 CoFiber Inc. All rights reserved.",
   "version": "0.0.0",
   "type": "module",
   "scripts": {

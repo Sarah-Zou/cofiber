@@ -1,3 +1,4 @@
+/* © 2026 CoFiber Inc. All rights reserved. */
 import Reveal from "./Reveal";
 
 const capabilities = [

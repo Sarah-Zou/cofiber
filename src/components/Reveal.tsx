@@ -1,3 +1,4 @@
+/* © 2026 CoFiber Inc. All rights reserved. */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 type RevealProps = {

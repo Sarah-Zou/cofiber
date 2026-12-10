@@ -1,3 +1,4 @@
+/* © 2026 CoFiber Inc. All rights reserved. */
 import Reveal from "./Reveal";
 
 export default function Statement() {

@@ -1,3 +1,4 @@
+/* © 2026 CoFiber Inc. All rights reserved. */
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import Statement from "./components/Statement";
