@@ -16,8 +16,8 @@ export default function Footer() {
             The neutral access and data infrastructure layer for distributed
             fiber optic sensing.
           </p>
-          <p className="label">
-            © {new Date().getFullYear()} CoFiber
+          <p className="label normal-case">
+            © 2026 CoFiber Inc. All rights reserved.
           </p>
         </div>
       </div>

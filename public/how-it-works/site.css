@@ -10,6 +10,10 @@ a:focus-visible, summary:focus-visible, #stTitle:focus-visible {
   gap: 24px; padding: 16px max(24px, env(safe-area-inset-right)) 16px max(24px, env(safe-area-inset-left));
   background: #1C1815; color: #FBF9F4; border-bottom: 1px solid #ffffff21;
 }
+.site-footer {
+  flex: none; padding: 8px max(16px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  border-top: 1px solid var(--line); color: var(--muted); text-align: center; font: 12px/1.5 var(--mono);
+}
 .site-brand { display: flex; align-items: center; gap: 24px; min-width: 0; }
 .home-link { flex: none; }
 .site-header .logo { width: 112px; height: auto; }
@@ -144,7 +148,8 @@ body.demo-ready .fallback { display: none; }
   .view-menu { width: min(280px, calc(100vw - 32px)); }
   .view-menu .touch-scroll { display: block; }
   .stage { height: 44svh; min-height: 280px; }
-  .main { overflow: visible; padding-bottom: calc(128px + var(--story-bottom)); }
+  .main { overflow: visible; }
+  body.demo-ready .app { padding-bottom: calc(128px + var(--story-bottom)); }
   .stage canvas { touch-action: pan-y; }
   .story { width: var(--story-width); overflow: visible; }
   .story--comparison table.cmp { font-size: 12px; }
