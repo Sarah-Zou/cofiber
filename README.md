@@ -82,17 +82,20 @@ public/
 ### Interactive technology story
 
 The homepage navigation, hero, and technology preview link to `/how-it-works/`.
-The ten-step FiberVM journey follows a signal around a telecom fiber loop and
-compares dedicated provider stacks with a shared CoFiber unit. The final steps
-show how FiberVM adds context to three stream tiers, explain the campus business
-model, and open a rail-safety tenant dashboard with synthetic data.
+The eight-step FiberVM journey opens with an illustrative North American
+network, explains sensing and visits nine applications along a 20 km loop.
+The access checkpoint and cable cutaway show how negotiations, sensitive
+routes and limited spare strands constrain adoption. The solution shows how
+one CoFiber unit delivers data with context through three FiberVM tiers.
+The campus presentation leads to a rail-safety dashboard with synthetic data.
 
-The supplied reference is `fibervm-combined-journey-v3.html`. Maintain the
+The reference is `FiberVM Journey · Sharpen Problem.html`. Maintain the
 website version in `public/how-it-works/index.html`. Vite copies this page and
 its assets to `dist/how-it-works/` for direct access on GitHub Pages. Site layout
-styles live in `public/how-it-works/site.css`, and the page loads Three.js and
-OrbitControls from the adjacent `vendor/` folder. It uses the site's
-`noindex, nofollow` policy.
+styles live in `public/how-it-works/site.css`. The page imports the reference
+map's illustrative highway and rail geometry from `corridors.js` and loads
+Three.js and OrbitControls from the adjacent `vendor/` folder. It uses the
+site's `noindex, nofollow` policy.
 
 The homepage teaser lives in `src/components/TechnologyPreview.tsx` and uses
 `public/how-it-works/preview.svg`. Existing links to specific chapters use
@@ -100,13 +103,14 @@ The homepage teaser lives in `src/components/TechnologyPreview.tsx` and uses
 
 To check a change, run `npm run build`, then `npm run preview`. Open the
 journey from the homepage and from each chapter shortcut. Advance through all
-ten steps, compare “Today” with “With FiberVM”, and follow the context sources
-to the three tiers. Check the campus presentation controls: each section stops
+eight steps, compare “Today” with “With FiberVM” at the checkpoint, and follow
+the context sources to the three tiers. Check that each campus section stops
 on its last line, and the Ecosystem and Tenant demo buttons continue the story.
 Check the transition into and out of the tenant dashboard. On a phone-sized
 screen, try the chapter controls, check that the campus presentation switches to
 its portrait diagrams, and follow the website and early-access links back to the
-homepage and contact section.
+homepage and contact section. With reduced motion enabled, check that the
+opening map and the final strand allocation are visible without playback.
 
 - **Colors:** Edit `tailwind.config.js` — primary accent is `#C94F00` (dark orange)
 - **Copy:** All content lives directly in each component file

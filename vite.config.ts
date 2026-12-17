@@ -1,10 +1,33 @@
 /* © 2026 CoFiber Inc. All rights reserved. */
-import { defineConfig } from "vite";
+import { defineConfig, type PreviewServer, type ViteDevServer } from "vite";
 import react from "@vitejs/plugin-react";
 import site from "./package.json";
 
+// Match the static host's directory URL before Vite falls back to the React homepage.
+function serveJourney({ middlewares }: ViteDevServer | PreviewServer) {
+  middlewares.use((req, res, next) => {
+    const url = req.url ?? "";
+    const path = url.split("?")[0];
+    if (path === "/how-it-works") {
+      res.writeHead(308, { Location: url.replace(path, path + "/") });
+      return res.end();
+    }
+    if (path === "/how-it-works/") {
+      req.url = url.replace(path, path + "index.html");
+    }
+    next();
+  });
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: "how-it-works-directory",
+      configureServer: serveJourney,
+      configurePreviewServer: serveJourney,
+    },
+  ],
   build: {
     license: { fileName: "third-party-licenses.md" },
     rolldownOptions: {
